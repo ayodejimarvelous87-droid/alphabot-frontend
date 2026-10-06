@@ -5,7 +5,6 @@ import SuccessCelebration from "@/components/success-celebration";
 import { useEffect, useState } from "react";
 import {useSearchParams, useRouter} from "next/navigation";
 import Link from "next/link";
-import { authenticateWithBiometric } from "@/lib/biometric";
 import PhoneInput from "@/components/PhoneInput";
 import ServiceLayout from "@/components/ServiceLayout";
 
@@ -22,13 +21,11 @@ const [networkPickerOpen,setNetworkPickerOpen]=useState(false);
 const [category,setCategory]=useState("");
 const [plans,setPlans]=useState({});
 const [selectedPlan,setSelectedPlan]=useState("");
-const [biometricLoading,setBiometricLoading]=useState(false);
 const [message,setMessage]=useState("");
 const [loading,setLoading]=useState(false);
   const [search,setSearch]=useState("");
   const [beneficiaries,setBeneficiaries]=useState([]);
 const [beneficiaryPickerOpen,setBeneficiaryPickerOpen]=useState(false);
-const [purchaseStateRestored,setPurchaseStateRestored]=useState(false);
 const [showConfirmation,setShowConfirmation]=useState(false);
 const [walletBalance,setWalletBalance]=useState(null);
 const [walletBalanceLoading,setWalletBalanceLoading]=useState(false);
@@ -155,10 +152,6 @@ const networkLogos = {
 useEffect(() => {
 
 
-  // Fresh Data page starts with an empty recipient.
-  // Beneficiary/intentional prefills still come through ?phone=...
-  sessionStorage.removeItem("alphaBotDataPurchaseState");
-
   const savedPhone =
     searchParams.get("phone");
 
@@ -223,40 +216,7 @@ setPlans(networksData);
 
 const firstProvider = Object.keys(networksData)[0];
 
-const savedState =
-  sessionStorage.getItem("alphaBotDataPurchaseState");
-
-let restoredState = null;
-
-if(savedState){
-
-  try{
-
-    restoredState = JSON.parse(savedState);
-
-  }catch(error){
-
-    console.log(
-      "Unable to read saved data purchase state:",
-      error.message
-    );
-
-  }
-
-}
-
-const restoredProvider =
-  restoredState?.provider ||
-  restoredState?.network;
-
-if(
-  restoredProvider &&
-  networksData[restoredProvider]
-){
-
-  setNetwork(restoredProvider);
-
-}else if(firstProvider){
+if(firstProvider){
 
   setNetwork(firstProvider);
 
@@ -537,44 +497,9 @@ const confirmDataPurchase = () => {
     return;
   }
 
-  sessionStorage.setItem(
-    "alphaBotDataPurchaseState",
-    JSON.stringify({
-      phone: (() => {
-        let digits = String(phone || "").replace(/\\D/g, "");
-
-        if (digits.startsWith("234")) {
-          digits = digits.slice(3);
-        }
-
-        if (digits.startsWith("0")) {
-          digits = digits.slice(1);
-        }
-
-        return digits
-          ? "+234" + digits.slice(0, 10)
-          : "";
-      })(),
-      network:
-        selected.network ||
-        selected.service_name ||
-        network ||
-        "",
-      category,
-      search,
-      selectedPlan,
-      selectedProvider: selected.provider || "",
-      selectedVariationId:
-        selected.variation_id ||
-        selected.providerPlanId ||
-        selected.id ||
-        ""
-    })
-  );
-
   setShowConfirmation(false);
+  buyData();
 
-  router.push("/enter-pin?service=data&return=/data");
 };
 
 const buyData = async()=>{
@@ -614,9 +539,6 @@ setMessage(
 
 const token =
 localStorage.getItem("token");
-
-const biometricToken =
-localStorage.getItem("biometricToken");
 
 
 const res = await fetch(
@@ -661,7 +583,6 @@ network:
   "",
 plan:selected.data_plan || selected.name || selected.datasize,
 amount:Number(selected.display_price || selected.reseller_price || selected.price),
-biometricToken: biometricToken || undefined,
 provider:selected.provider,
 variation_id:
 selected.variation_id
@@ -678,12 +599,6 @@ await res.json();
 
 
 if(res.ok){
-
-localStorage.removeItem("biometricToken");
-
-sessionStorage.removeItem(
-  "alphaBotDataPurchaseState"
-);
 
 sessionStorage.setItem(
   "alphaBotTransactionResult",
@@ -716,8 +631,6 @@ setMessage(
 
 
 }finally{
-
-localStorage.removeItem("biometricToken");
 
 setLoading(false);
 

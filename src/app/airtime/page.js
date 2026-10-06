@@ -3,7 +3,6 @@
 import { useState,useEffect } from "react";
 import {useSearchParams,useRouter} from "next/navigation";
 import Link from "next/link";
-import { authenticateWithBiometric } from "@/lib/biometric";
 import PhoneInput from "@/components/PhoneInput";
 import SuccessCelebration from "@/components/success-celebration";
 
@@ -16,57 +15,14 @@ const searchParams = useSearchParams();
 const [phone,setPhone]=useState("");
 const [network,setNetwork]=useState("MTN");
 const [amount,setAmount]=useState("");
-const [biometricLoading,setBiometricLoading]=useState(false);
 const [message,setMessage]=useState("");
 const [loading,setLoading]=useState(false);
 const [showSuccess,setShowSuccess]=useState(false);
 const [beneficiaries,setBeneficiaries]=useState([]);
 const [beneficiaryPickerOpen,setBeneficiaryPickerOpen]=useState(false);
-const [purchaseStateRestored,setPurchaseStateRestored]=useState(false);
 const [showConfirmation,setShowConfirmation]=useState(false);
 const [walletBalance,setWalletBalance]=useState(null);
 const [walletBalanceLoading,setWalletBalanceLoading]=useState(false);
-
-useEffect(()=>{
-
-const savedState =
-sessionStorage.getItem("alphaBotAirtimePurchaseState");
-if(savedState){
-
-try{
-
-const state=JSON.parse(savedState);
-
-if(state.phone !== undefined)
-setPhone(state.phone);
-
-if(state.network !== undefined)
-setNetwork(state.network);
-
-if(state.amount !== undefined)
-setAmount(state.amount);
-
-}catch(error){
-
-console.log(
-"Unable to restore airtime purchase state:",
-error.message
-);
-
-}
-
-}else{
-
-const savedPhone=searchParams.get("phone");
-
-if(savedPhone)
-setPhone(savedPhone);
-
-}
-setPurchaseStateRestored(true);
-
-},[searchParams]);
-
 
 useEffect(() => {
   const loadWalletBalance = async () => {
@@ -166,32 +122,9 @@ const confirmAirtimePurchase = () => {
     return;
   }
 
-  sessionStorage.setItem(
-    "alphaBotAirtimePurchaseState",
-    JSON.stringify({
-      phone: (() => {
-        let digits = String(phone || "").replace(/\D/g, "");
-
-        if (digits.startsWith("234")) {
-          digits = digits.slice(3);
-        }
-
-        if (digits.startsWith("0")) {
-          digits = digits.slice(1);
-        }
-
-        return digits
-          ? "+234" + digits.slice(0, 10)
-          : "";
-      })(),
-      network,
-      amount: String(purchaseAmount)
-    })
-  );
-
   setShowConfirmation(false);
+  buyAirtime();
 
-  router.push("/enter-pin?service=airtime&return=/airtime");
 };
 
 const buyAirtime = async()=>{
@@ -204,8 +137,6 @@ setLoading(true);
 setMessage("Processing...");
 
 const token = localStorage.getItem("token");
-const biometricToken = localStorage.getItem("biometricToken");
-
 
 const res = await fetch(
 "https://api.alphabothq.com/airtime/buy",
@@ -220,7 +151,6 @@ body:JSON.stringify({
 phone,
 network,
 amount:Number(amount),
-biometricToken: biometricToken || undefined
 })
 }
 );
@@ -239,9 +169,6 @@ sessionStorage.setItem(
       returnPath: "/airtime"
   })
 );
-sessionStorage.removeItem(
-"alphaBotAirtimePurchaseState"
-);
 router.push("/transaction-result");
 
 }else{
@@ -256,8 +183,6 @@ setMessage(`❌ ${data.message}`);
 setMessage("❌ Connection error");
 
 }finally{
-
-localStorage.removeItem("biometricToken");
 
 setLoading(false);
 
