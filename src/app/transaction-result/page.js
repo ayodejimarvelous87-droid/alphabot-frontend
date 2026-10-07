@@ -8,30 +8,43 @@ export default function TransactionResultPage() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    const saved =
-      sessionStorage.getItem("alphaBotTransactionResult");
+    let attempts = 0;
+    let timer;
 
-    if (!saved) {
-      router.replace("/dashboard");
-      return;
-    }
+    const loadResult = () => {
+      attempts++;
 
-    try {
-      const parsed = JSON.parse(saved);
+      try {
+        const saved =
+          sessionStorage.getItem("alphaBotTransactionResult");
 
-      console.log("========== ALPHABOT TRANSACTION RESULT ==========");
-      console.log("FULL RESULT:", parsed);
-      console.log("STATUS:", parsed.status);
-      console.log("MESSAGE:", parsed.message);
+        if (saved) {
+          const parsed = JSON.parse(saved);
 
-      setResult(parsed);
-    } catch (error) {
-      sessionStorage.removeItem(
-        "alphaBotTransactionResult"
-      );
+          console.log("========== ALPHABOT TRANSACTION RESULT ==========");
+          console.log("FULL RESULT:", parsed);
+          console.log("STATUS:", parsed.status);
+          console.log("MESSAGE:", parsed.message);
 
-      router.replace("/dashboard");
-    }
+          setResult(parsed);
+          return;
+        }
+      } catch (error) {
+        console.error("Transaction result read error:", error);
+      }
+
+      if (attempts < 10) {
+        timer = setTimeout(loadResult, 150);
+      } else {
+        router.replace("/dashboard");
+      }
+    };
+
+    loadResult();
+
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [router]);
 
   if (!result) {
