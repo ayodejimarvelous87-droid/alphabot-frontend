@@ -21,11 +21,6 @@ export default function TransactionResultPage() {
         if (saved) {
           const parsed = JSON.parse(saved);
 
-          console.log("========== ALPHABOT TRANSACTION RESULT ==========");
-          console.log("FULL RESULT:", parsed);
-          console.log("STATUS:", parsed.status);
-          console.log("MESSAGE:", parsed.message);
-
           setResult(parsed);
           return;
         }

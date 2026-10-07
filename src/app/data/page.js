@@ -592,10 +592,6 @@ selected.variation_id
 const result =
 await res.json();
 
-
-
-if(res.ok){
-
 sessionStorage.setItem(
   "alphaBotTransactionResult",
   JSON.stringify({
@@ -603,21 +599,12 @@ sessionStorage.setItem(
     status:
       result.status ||
       result.transaction?.status ||
-      "success",
+      "failed",
     returnPath: "/data"
   })
 );
 
-router.push("/transaction-result");
-
-}else{
-
-setMessage(
-"❌ " + result.message
-);
-
-}
-
+window.location.href = "/transaction-result";
 
 }catch(error){
 
