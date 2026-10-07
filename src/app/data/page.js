@@ -505,11 +505,8 @@ const buyData = async()=>{
 
 
 console.log("SELECTED:", selectedPlan);
-console.log("PLANS:", dataPlans.slice(0,3));
 
 console.log("SELECTED PLAN:", selectedPlan);
-console.log("DATA PLANS COUNT:", dataPlans.length);
-console.log("FIRST PLAN:", dataPlans[0]);
 
 const selected = filteredPlans[Number(selectedPlan)];
 
