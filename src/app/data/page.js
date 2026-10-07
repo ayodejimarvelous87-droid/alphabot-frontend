@@ -193,7 +193,6 @@ useEffect(() => {
 
   loadBeneficiaries();
 
-  setPurchaseStateRestored(true);
 
 }, [searchParams]);
 
