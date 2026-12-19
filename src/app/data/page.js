@@ -580,8 +580,8 @@ network:
 plan:selected.data_plan || selected.name || selected.datasize,
 amount:Number(selected.display_price || selected.reseller_price || selected.price),
 provider:selected.provider,
-variation_id:
-selected.variation_id
+providerServiceId:selected.providerServiceId,
+variation_id:selected.variation_id
 })
 
 }
