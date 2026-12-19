@@ -46,7 +46,7 @@ useEffect(() => {
       }
 
       const res = await fetch(
-        `https://api.alphabothq.com/wallet/balance/${user.phone}`,
+        `https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -171,7 +171,7 @@ useEffect(() => {
       if (!user?.phone) return;
 
       const res = await fetch(
-        `https://api.alphabothq.com/beneficiaries/${user.phone}`,
+        `https://alphabot-1.onrender.com/beneficiaries/${user.phone}`,
         {
           headers: {
             Authorization:
@@ -204,7 +204,7 @@ const loadPlans = async()=>{
 try{
 
 const res = await fetch(
-"https://api.alphabothq.com/data/plans"
+"https://alphabot-1.onrender.com/data/plans"
 );
 
 const data = await res.json();
@@ -539,7 +539,7 @@ localStorage.getItem("token");
 
 const res = await fetch(
 
-"https://api.alphabothq.com/data/buy",
+"https://alphabot-1.onrender.com/data/buy",
 
 {
 

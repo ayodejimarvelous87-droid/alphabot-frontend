@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 const formatMoney = (value) =>
   `₦${Number(value || 0).toLocaleString("en-NG")}`;

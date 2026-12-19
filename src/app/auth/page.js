@@ -67,7 +67,7 @@ export default function Auth() {
       const authToken = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/pin/status",
+        "https://alphabot-1.onrender.com/pin/status",
         {
           headers: {
             Authorization: `Bearer ${authToken}`,
@@ -103,7 +103,7 @@ export default function Auth() {
       setMessage("Starting fingerprint login...");
 
       const optionsRes = await fetch(
-        "https://api.alphabothq.com/biometric/login/options",
+        "https://alphabot-1.onrender.com/biometric/login/options",
         {
           method: "POST",
           headers: {
@@ -130,7 +130,7 @@ export default function Auth() {
       });
 
       const verifyRes = await fetch(
-        "https://api.alphabothq.com/biometric/login/verify",
+        "https://alphabot-1.onrender.com/biometric/login/verify",
         {
           method: "POST",
           headers: {
@@ -188,7 +188,7 @@ export default function Auth() {
       setMessage("");
 
       const res = await fetch(
-        "https://api.alphabothq.com/users/login",
+        "https://alphabot-1.onrender.com/users/login",
         {
           method: "POST",
           headers: {
@@ -296,7 +296,7 @@ export default function Auth() {
 
     try {
       const res = await fetch(
-        "https://api.alphabothq.com/users/send-registration-otp",
+        "https://alphabot-1.onrender.com/users/send-registration-otp",
         {
           method: "POST",
           headers: {
@@ -330,7 +330,7 @@ export default function Auth() {
 
     try {
       const res = await fetch(
-        "https://api.alphabothq.com/users/verify-registration-otp",
+        "https://alphabot-1.onrender.com/users/verify-registration-otp",
         {
           method: "POST",
           headers: {

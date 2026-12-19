@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const API_BASE = "https://api.alphabothq.com";
+const API_BASE = "https://alphabot-1.onrender.com";
 
 const CANCELLABLE_STATUSES = [
   "pending",

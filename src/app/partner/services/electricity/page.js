@@ -22,7 +22,7 @@ export default function PartnerElectricityPrices() {
     const load = async () => {
       try {
         const res = await fetch(
-          "https://api.alphabothq.com/reseller-prices/electricity",
+          "https://alphabot-1.onrender.com/reseller-prices/electricity",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -77,7 +77,7 @@ export default function PartnerElectricityPrices() {
 
     try {
       const res = await fetch(
-        "https://api.alphabothq.com/reseller-prices/electricity",
+        "https://alphabot-1.onrender.com/reseller-prices/electricity",
         {
           method: "PUT",
           headers: {

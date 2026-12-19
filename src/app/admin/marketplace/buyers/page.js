@@ -52,7 +52,7 @@ export default function MarketplaceBuyersPage() {
       }
 
       const response = await fetch(
-        `https://api.alphabothq.com/admin/marketplace/buyers?${params.toString()}`,
+        `https://alphabot-1.onrender.com/admin/marketplace/buyers?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

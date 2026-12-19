@@ -17,7 +17,7 @@ return;
 }
 
 const res=await fetch(
-"https://api.alphabothq.com/blog-partner/payout-history",
+"https://alphabot-1.onrender.com/blog-partner/payout-history",
 {
 headers:{
 Authorization:`Bearer ${token}`

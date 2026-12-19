@@ -97,7 +97,7 @@ if(!purchaseIdempotencyKey){
 }
 
 const res=await fetch(
-"https://api.alphabothq.com/exam-pin",
+"https://alphabot-1.onrender.com/exam-pin",
 {
 method:"POST",
 headers:{

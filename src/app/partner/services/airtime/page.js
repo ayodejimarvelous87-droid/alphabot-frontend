@@ -26,7 +26,7 @@ export default function PartnerAirtimePrices() {
     const load = async () => {
       try {
         const res = await fetch(
-          "https://api.alphabothq.com/reseller-prices",
+          "https://alphabot-1.onrender.com/reseller-prices",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -98,7 +98,7 @@ export default function PartnerAirtimePrices() {
 
     try {
       const res = await fetch(
-        "https://api.alphabothq.com/reseller-prices",
+        "https://alphabot-1.onrender.com/reseller-prices",
         {
           method: "PUT",
           headers: {

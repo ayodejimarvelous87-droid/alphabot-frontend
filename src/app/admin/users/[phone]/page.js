@@ -37,7 +37,7 @@ const load = async()=>{
 const token = localStorage.getItem("adminToken");
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/${phone}`,
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -79,7 +79,7 @@ try{
 const token = localStorage.getItem("adminToken");
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/membership/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/membership/${phone}`,
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -147,7 +147,7 @@ setCoinAction(true);
 try{
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/coins/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/coins/${phone}`,
 {
 method:"PUT",
 headers:{
@@ -218,7 +218,7 @@ const walletAction = async(type)=>{
 const token = localStorage.getItem("adminToken");
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/wallet/${type}`,
+`https://alphabot-1.onrender.com/admin/wallet/${type}`,
 {
 method:"POST",
 headers:{
@@ -492,7 +492,7 @@ setMembershipAction(true);
 try{
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/tier/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/tier/${phone}`,
 {
 method:"PUT",
 headers:{
@@ -563,7 +563,7 @@ setMembershipAction(true);
 try{
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/tier/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/tier/${phone}`,
 {
 method:"PUT",
 headers:{
@@ -627,7 +627,7 @@ setMembershipAction(true);
 try{
 
 const res = await fetch(
-`https://api.alphabothq.com/admin/user/tier/${phone}`,
+`https://alphabot-1.onrender.com/admin/user/tier/${phone}`,
 {
 method:"PUT",
 headers:{

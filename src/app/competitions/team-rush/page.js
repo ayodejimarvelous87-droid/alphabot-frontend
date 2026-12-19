@@ -6,7 +6,7 @@ import BottomNav from "@/components/BottomNav";
 
 export default function TeamRush() {
 
-  const API = "https://api.alphabothq.com";
+  const API = "https://alphabot-1.onrender.com";
 
   const [competition, setCompetition] = useState(null);
   const [selectedTeam, setSelectedTeam] = useState(null);

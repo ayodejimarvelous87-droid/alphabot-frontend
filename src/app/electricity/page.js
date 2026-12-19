@@ -79,7 +79,7 @@ localStorage.getItem("biometricToken");
 
 
 const res = await fetch(
-"https://api.alphabothq.com/electricity/pay",
+"https://alphabot-1.onrender.com/electricity/pay",
 {
 method:"POST",
 headers:{

@@ -51,7 +51,7 @@ const load=async()=>{
 try{
 
 const res=await fetch(
-"https://api.alphabothq.com/admin/dashboard",
+"https://alphabot-1.onrender.com/admin/dashboard",
 {
 headers:{
 Authorization:
@@ -95,7 +95,7 @@ requestNotificationPermission().then(async(token)=>{
   if(token){
 
     await fetch(
-      "https://api.alphabothq.com/notifications/register-token",
+      "https://alphabot-1.onrender.com/notifications/register-token",
       {
         method:"POST",
         headers:{

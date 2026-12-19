@@ -33,7 +33,7 @@ return;
 
 
 fetch(
-`https://api.alphabothq.com/notifications/${user.phone}`,
+`https://alphabot-1.onrender.com/notifications/${user.phone}`,
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -94,7 +94,7 @@ item
 try{
 
 await fetch(
-`https://api.alphabothq.com/notifications/read/${id}`,
+`https://alphabot-1.onrender.com/notifications/read/${id}`,
 {
 method:"PATCH",
 headers:{
@@ -131,7 +131,7 @@ read:true
 try{
 
 await fetch(
-`https://api.alphabothq.com/notifications/read-all/${user.phone}`,
+`https://alphabot-1.onrender.com/notifications/read-all/${user.phone}`,
 {
 method:"PATCH",
 headers:{

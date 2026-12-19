@@ -23,7 +23,7 @@ export default function ProductPage({ params }) {
   useEffect(() => {
     setMounted(true);
 
-    fetch(`https://api.alphabothq.com/marketplace/product/${id}`)
+    fetch(`https://alphabot-1.onrender.com/marketplace/product/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.product) {
@@ -41,7 +41,7 @@ export default function ProductPage({ params }) {
         console.error("Marketplace product error:", error);
       });
 
-    fetch(`https://api.alphabothq.com/marketplace/ratings/${id}`)
+    fetch(`https://alphabot-1.onrender.com/marketplace/ratings/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -72,7 +72,7 @@ export default function ProductPage({ params }) {
 
     const token = localStorage.getItem("token");
 
-    fetch(`https://api.alphabothq.com/marketplace/views/${encodeURIComponent(id)}`, {
+    fetch(`https://alphabot-1.onrender.com/marketplace/views/${encodeURIComponent(id)}`, {
       method: "POST",
       headers: token
         ? {
@@ -102,7 +102,7 @@ export default function ProductPage({ params }) {
 
     if (isABMarketplace) {
       fetch(
-        "https://api.alphabothq.com/marketplace/follows/ab-marketplace"
+        "https://alphabot-1.onrender.com/marketplace/follows/ab-marketplace"
       )
         .then((res) => res.json())
         .then((data) => {
@@ -125,7 +125,7 @@ export default function ProductPage({ params }) {
     }
 
     fetch(
-      `https://api.alphabothq.com/marketplace/follows/seller/${sellerId}`
+      `https://alphabot-1.onrender.com/marketplace/follows/seller/${sellerId}`
     )
       .then((res) => res.json())
       .then((data) => {
@@ -162,8 +162,8 @@ export default function ProductPage({ params }) {
       const method = followSummary.isFollowing ? "DELETE" : "POST";
 
       const endpoint = isABMarketplace
-        ? "https://api.alphabothq.com/marketplace/follows/ab-marketplace"
-        : `https://api.alphabothq.com/marketplace/follows/seller/${sellerId}`;
+        ? "https://alphabot-1.onrender.com/marketplace/follows/ab-marketplace"
+        : `https://alphabot-1.onrender.com/marketplace/follows/seller/${sellerId}`;
 
       const response = await fetch(endpoint, {
         method,

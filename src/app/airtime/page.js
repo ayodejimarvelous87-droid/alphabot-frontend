@@ -40,7 +40,7 @@ useEffect(() => {
       }
 
       const res = await fetch(
-        `https://api.alphabothq.com/wallet/balance/${user.phone}`,
+        `https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -77,7 +77,7 @@ try{
 const user=JSON.parse(localStorage.getItem("user"));
 if(!user?.phone)return;
 
-const res=await fetch(`https://api.alphabothq.com/beneficiaries/${user.phone}`,{
+const res=await fetch(`https://alphabot-1.onrender.com/beneficiaries/${user.phone}`,{
 headers:{Authorization:"Bearer "+localStorage.getItem("token")}
 });
 
@@ -139,7 +139,7 @@ setMessage("Processing...");
 const token = localStorage.getItem("token");
 
 const res = await fetch(
-"https://api.alphabothq.com/airtime/buy",
+"https://alphabot-1.onrender.com/airtime/buy",
 {
 method:"POST",
 headers:{

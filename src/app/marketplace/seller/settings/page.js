@@ -72,7 +72,7 @@ export default function SellerSettingsPage() {
       }
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/sellers/settings",
+        "https://alphabot-1.onrender.com/marketplace/sellers/settings",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -868,7 +868,7 @@ export default function SellerSettingsPage() {
                 };
 
                 const res = await fetch(
-                  "https://api.alphabothq.com/marketplace/sellers/settings",
+                  "https://alphabot-1.onrender.com/marketplace/sellers/settings",
                   {
                     method: "PUT",
                     headers: {

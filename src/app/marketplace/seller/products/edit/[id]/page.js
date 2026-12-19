@@ -64,7 +64,7 @@ export default function EditProductPage({ params }) {
       return;
     }
 
-    fetch("https://api.alphabothq.com/marketplace/products/mine", {
+    fetch("https://alphabot-1.onrender.com/marketplace/products/mine", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -128,7 +128,7 @@ export default function EditProductPage({ params }) {
         setVerified(false);
       });
 
-    fetch("https://api.alphabothq.com/marketplace/sellers/me", {
+    fetch("https://alphabot-1.onrender.com/marketplace/sellers/me", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -259,7 +259,7 @@ export default function EditProductPage({ params }) {
       const token = localStorage.getItem("token");
 
       const locationRes = await fetch(
-        "https://api.alphabothq.com/marketplace/orders/products/validate-location",
+        "https://alphabot-1.onrender.com/marketplace/orders/products/validate-location",
         {
           method: "POST",
           headers: {
@@ -290,7 +290,7 @@ export default function EditProductPage({ params }) {
       const validatedLocation = locationData.data;
 
       const res = await fetch(
-        `https://api.alphabothq.com/marketplace/products/${id}`,
+        `https://alphabot-1.onrender.com/marketplace/products/${id}`,
         {
           method: "PUT",
           headers: {

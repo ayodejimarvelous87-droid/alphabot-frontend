@@ -23,7 +23,7 @@ export default function PartnerTVPrices() {
     const load = async () => {
       try {
         const res = await fetch(
-          "https://api.alphabothq.com/reseller-prices/tv",
+          "https://alphabot-1.onrender.com/reseller-prices/tv",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -78,7 +78,7 @@ export default function PartnerTVPrices() {
 
     try {
       const res = await fetch(
-        "https://api.alphabothq.com/reseller-prices/tv",
+        "https://alphabot-1.onrender.com/reseller-prices/tv",
         {
           method: "PUT",
           headers: {

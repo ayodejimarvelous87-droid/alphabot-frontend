@@ -14,7 +14,7 @@ export default function ReferralContest() {
       const token = localStorage.getItem("adminToken");
 
       const res = await fetch(
-        "https://api.alphabothq.com/admin/referral-contest",
+        "https://alphabot-1.onrender.com/admin/referral-contest",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -46,7 +46,7 @@ export default function ReferralContest() {
       const token = localStorage.getItem("adminToken");
 
       const res = await fetch(
-        "https://api.alphabothq.com/admin/referral-contest/reset",
+        "https://alphabot-1.onrender.com/admin/referral-contest/reset",
         {
           method: "POST",
           headers: {

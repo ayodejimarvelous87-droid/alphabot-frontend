@@ -46,8 +46,8 @@ export default function MarketplacePaymentResultPage() {
           activeCheckout.checkoutType === "ab-marketplace";
 
         const verifyEndpoint = isABMarketplace
-          ? `https://api.alphabothq.com/marketplace/ab/checkout/${activeCheckout.checkoutId}/verify`
-          : `https://api.alphabothq.com/marketplace/orders/checkout/${activeCheckout.checkoutId}/verify`;
+          ? `https://alphabot-1.onrender.com/marketplace/ab/checkout/${activeCheckout.checkoutId}/verify`
+          : `https://alphabot-1.onrender.com/marketplace/orders/checkout/${activeCheckout.checkoutId}/verify`;
 
         const res = await fetch(verifyEndpoint, {
           method: "POST",

@@ -1,6 +1,6 @@
 "use client";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -97,7 +97,7 @@ export default function EnterPin() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/airtime/buy",
+        "https://alphabot-1.onrender.com/airtime/buy",
         {
           method: "POST",
           headers: {
@@ -192,7 +192,7 @@ export default function EnterPin() {
       const state = JSON.parse(savedState);
 
       const plansRes = await fetch(
-        "https://api.alphabothq.com/data/plans"
+        "https://alphabot-1.onrender.com/data/plans"
       );
 
       if (!plansRes.ok) {
@@ -267,7 +267,7 @@ export default function EnterPin() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/data/buy",
+        "https://alphabot-1.onrender.com/data/buy",
         {
           method: "POST",
           headers: {
@@ -380,7 +380,7 @@ export default function EnterPin() {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://api.alphabothq.com/airtime/buy",
+          "https://alphabot-1.onrender.com/airtime/buy",
           {
             method: "POST",
             headers: {
@@ -475,7 +475,7 @@ export default function EnterPin() {
             : `${Date.now()}-${Math.random()}`;
 
         const res = await fetch(
-          "https://api.alphabothq.com/daily-data/subscribe",
+          "https://alphabot-1.onrender.com/daily-data/subscribe",
           {
             method: "POST",
 
@@ -584,7 +584,7 @@ export default function EnterPin() {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://api.alphabothq.com/electricity/pay",
+          "https://alphabot-1.onrender.com/electricity/pay",
           {
             method: "POST",
             headers: {
@@ -676,7 +676,7 @@ export default function EnterPin() {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://api.alphabothq.com/tv/subscribe",
+          "https://alphabot-1.onrender.com/tv/subscribe",
           {
             method: "POST",
             headers: {
@@ -865,7 +865,7 @@ export default function EnterPin() {
             : `${Date.now()}-${Math.random()}`;
 
         const res = await fetch(
-          "https://api.alphabothq.com/exam-pin",
+          "https://alphabot-1.onrender.com/exam-pin",
           {
             method: "POST",
             headers: {
@@ -966,7 +966,7 @@ export default function EnterPin() {
         );
 
         const res = await fetch(
-          "https://api.alphabothq.com/epin/buy",
+          "https://alphabot-1.onrender.com/epin/buy",
           {
             method: "POST",
             headers: {

@@ -34,7 +34,7 @@ export default function MarketplaceBuyerProfilePage() {
       }
 
       const response = await fetch(
-        `https://api.alphabothq.com/admin/marketplace/buyers/${buyerId}`,
+        `https://alphabot-1.onrender.com/admin/marketplace/buyers/${buyerId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -100,7 +100,7 @@ export default function MarketplaceBuyerProfilePage() {
       }
 
       const response = await fetch(
-        `https://api.alphabothq.com/admin/marketplace/buyers/${buyerId}/${action}`,
+        `https://alphabot-1.onrender.com/admin/marketplace/buyers/${buyerId}/${action}`,
         {
           method: "PUT",
           headers: {

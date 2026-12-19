@@ -33,7 +33,7 @@ setLoading(true);
 
 
 const res=await fetch(
-"https://api.alphabothq.com/ai/chat",
+"https://alphabot-1.onrender.com/ai/chat",
 {
 method:"POST",
 headers:{

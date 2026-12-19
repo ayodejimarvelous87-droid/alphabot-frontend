@@ -91,7 +91,7 @@ export default function AddProductPage() {
         }
 
         const response = await fetch(
-          "https://api.alphabothq.com/marketplace/orders/products/validate-location",
+          "https://alphabot-1.onrender.com/marketplace/orders/products/validate-location",
           {
             method: "POST",
             headers: {
@@ -205,7 +205,7 @@ export default function AddProductPage() {
       return;
     }
 
-    fetch("https://api.alphabothq.com/marketplace/sellers/me", {
+    fetch("https://alphabot-1.onrender.com/marketplace/sellers/me", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -305,7 +305,7 @@ export default function AddProductPage() {
       formData.append("image", file);
 
       const res = await fetch(
-        "https://api.alphabothq.com/uploads/marketplace-image",
+        "https://alphabot-1.onrender.com/uploads/marketplace-image",
         {
           method: "POST",
           headers: {
@@ -520,7 +520,7 @@ export default function AddProductPage() {
       const token = localStorage.getItem("token");
 
       const locationRes = await fetch(
-        "https://api.alphabothq.com/marketplace/orders/products/validate-location",
+        "https://alphabot-1.onrender.com/marketplace/orders/products/validate-location",
         {
           method: "POST",
           headers: {
@@ -548,7 +548,7 @@ export default function AddProductPage() {
 
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/products",
+        "https://alphabot-1.onrender.com/marketplace/products",
         {
           method: "POST",
           headers: {

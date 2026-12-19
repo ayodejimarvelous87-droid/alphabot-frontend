@@ -5,7 +5,7 @@ import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
 import MarketplaceWishlistButton from "@/components/MarketplaceWishlistButton";
 
-const API_BASE = "https://api.alphabothq.com";
+const API_BASE = "https://alphabot-1.onrender.com";
 
 function formatPrice(value) {
   return `₦${Number(value || 0).toLocaleString("en-NG", {

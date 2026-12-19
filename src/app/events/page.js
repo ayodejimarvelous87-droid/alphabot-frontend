@@ -14,7 +14,7 @@ export default function Events() {
     const loadEvents = async () => {
       try {
         const res = await fetch(
-          "https://api.alphabothq.com/events",
+          "https://alphabot-1.onrender.com/events",
           { cache: "no-store" }
         );
 

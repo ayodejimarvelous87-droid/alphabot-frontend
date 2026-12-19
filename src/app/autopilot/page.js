@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import BottomNav from "@/components/BottomNav";
 
 const API =
-  "https://api.alphabothq.com/daily-data/plans";
+  "https://alphabot-1.onrender.com/daily-data/plans";
 
 const NETWORKS = [
   { value: "MTN", label: "MTN", icon: "🟡" },
@@ -436,7 +436,7 @@ export default function AutoPilot() {
                               : `${Date.now()}-${Math.random()}`;
 
                           const res = await fetch(
-                            "https://api.alphabothq.com/daily-data/subscribe",
+                            "https://alphabot-1.onrender.com/daily-data/subscribe",
                             {
                               method: "POST",
 

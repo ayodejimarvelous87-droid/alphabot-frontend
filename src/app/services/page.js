@@ -33,7 +33,7 @@ return routes[type] || "/services";
 
 useEffect(()=>{
 
-fetch("https://api.alphabothq.com/products")
+fetch("https://alphabot-1.onrender.com/products")
 .then(res=>res.json())
 .then(data=>{
 setProducts(data);

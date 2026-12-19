@@ -58,7 +58,7 @@ export default function Page() {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://api.alphabothq.com/tv/plans",
+          "https://alphabot-1.onrender.com/tv/plans",
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -96,7 +96,7 @@ export default function Page() {
         localStorage.getItem("biometricToken");
 
       const res = await fetch(
-        "https://api.alphabothq.com/tv/subscribe",
+        "https://alphabot-1.onrender.com/tv/subscribe",
         {
           method: "POST",
 

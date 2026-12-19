@@ -3,10 +3,10 @@
 import {useEffect,useState} from "react";
 
 const API =
-  "https://api.alphabothq.com/admin/daily-data/plans";
+  "https://alphabot-1.onrender.com/admin/daily-data/plans";
 
 const PROVIDER_API =
-  "https://api.alphabothq.com/admin/daily-data/provider-plans";
+  "https://alphabot-1.onrender.com/admin/daily-data/provider-plans";
 
 const emptyForm = {
   name:"",

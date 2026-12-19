@@ -25,7 +25,7 @@ setError("");
 try{
 
 const res=await fetch(
-"https://api.alphabothq.com/admin/login",
+"https://alphabot-1.onrender.com/admin/login",
 {
 method:"POST",
 headers:{
@@ -91,7 +91,7 @@ setError("");
 try{
 
 const res=await fetch(
-"https://api.alphabothq.com/admin/verify-otp",
+"https://alphabot-1.onrender.com/admin/verify-otp",
 {
 method:"POST",
 headers:{

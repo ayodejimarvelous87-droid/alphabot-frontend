@@ -40,7 +40,7 @@ const user=JSON.parse(localStorage.getItem("user"));
 
 
 fetch(
-`https://api.alphabothq.com/wallet/balance/${user.phone}`,
+`https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -61,7 +61,7 @@ setBalance(data.balance);
 
 
 fetch(
-`https://api.alphabothq.com/transactions/${user.phone}`,
+`https://alphabot-1.onrender.com/transactions/${user.phone}`,
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -81,7 +81,7 @@ setTransactions(data.slice(0,5));
 });
 
 fetch(
-"https://api.alphabothq.com/virtual-account",
+"https://alphabot-1.onrender.com/virtual-account",
 {
 headers:{
 Authorization:`Bearer ${token}`
@@ -146,7 +146,7 @@ const user=JSON.parse(localStorage.getItem("user"));
 
 try{
 
-const balanceRes=await fetch(`https://api.alphabothq.com/wallet/balance/${user.phone}`,{
+const balanceRes=await fetch(`https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,{
 headers:{Authorization:`Bearer ${token}`}
 });
 
@@ -156,7 +156,7 @@ if(balanceData.balance !== undefined){
 setBalance(balanceData.balance);
 }
 
-const transactionRes=await fetch(`https://api.alphabothq.com/transactions/${user.phone}`,{
+const transactionRes=await fetch(`https://alphabot-1.onrender.com/transactions/${user.phone}`,{
 headers:{Authorization:`Bearer ${token}`}
 });
 
@@ -190,7 +190,7 @@ setVirtualAccountCreating(true);
 setMessage("");
 
 const res=await fetch(
-"https://api.alphabothq.com/virtual-account/create",
+"https://alphabot-1.onrender.com/virtual-account/create",
 {
 method:"POST",
 headers:{
@@ -265,7 +265,7 @@ setFlutterFunding(true);
 setMessage("");
 
 const res = await fetch(
-"https://api.alphabothq.com/flutterwave/pay",
+"https://alphabot-1.onrender.com/flutterwave/pay",
 {
 method:"POST",
 headers:{
@@ -324,7 +324,7 @@ setManualFunding(true);
 setMessage("");
 
 const res = await fetch(
-"https://api.alphabothq.com/funding/request",
+"https://alphabot-1.onrender.com/funding/request",
 {
 method:"POST",
 headers:{

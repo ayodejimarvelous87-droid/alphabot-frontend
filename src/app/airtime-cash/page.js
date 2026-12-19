@@ -37,7 +37,7 @@ if(!user?.phone) return;
 
 
 const res=await fetch(
-`https://api.alphabothq.com/airtime-cash/${user.phone}`,
+`https://alphabot-1.onrender.com/airtime-cash/${user.phone}`,
 {
 headers:{
 Authorization:`Bearer ${token()}`
@@ -79,7 +79,7 @@ setMessage("Sending OTP...");
 
 
 const res=await fetch(
-"https://api.alphabothq.com/airtime-cash/generate-otp",
+"https://alphabot-1.onrender.com/airtime-cash/generate-otp",
 {
 method:"POST",
 headers:{
@@ -137,7 +137,7 @@ setMessage("Verifying OTP...");
 
 
 const res=await fetch(
-"https://api.alphabothq.com/airtime-cash/verify-otp",
+"https://alphabot-1.onrender.com/airtime-cash/verify-otp",
 {
 method:"POST",
 headers:{
@@ -201,7 +201,7 @@ setMessage("Converting airtime...");
 
 
 const res=await fetch(
-"https://api.alphabothq.com/airtime-cash/convert",
+"https://alphabot-1.onrender.com/airtime-cash/convert",
 {
 method:"POST",
 headers:{

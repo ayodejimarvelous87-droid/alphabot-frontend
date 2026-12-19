@@ -16,7 +16,7 @@ export default function AdminMarketplaceProducts() {
       return;
     }
 
-    fetch("https://api.alphabothq.com/admin/marketplace/products", {
+    fetch("https://alphabot-1.onrender.com/admin/marketplace/products", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -42,8 +42,8 @@ export default function AdminMarketplaceProducts() {
 
     const endpoint =
       status === "approved"
-        ? `https://api.alphabothq.com/admin/marketplace/products/${productId}/approve`
-        : `https://api.alphabothq.com/admin/marketplace/products/${productId}/reject`;
+        ? `https://alphabot-1.onrender.com/admin/marketplace/products/${productId}/approve`
+        : `https://alphabot-1.onrender.com/admin/marketplace/products/${productId}/reject`;
 
     try {
       const res = await fetch(endpoint, {
@@ -429,7 +429,7 @@ export default function AdminMarketplaceProducts() {
 
                         try {
                           const res = await fetch(
-                            `https://api.alphabothq.com/admin/marketplace/products/${product._id}`,
+                            `https://alphabot-1.onrender.com/admin/marketplace/products/${product._id}`,
                             {
                               method: "DELETE",
                               headers: {

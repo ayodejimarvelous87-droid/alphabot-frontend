@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-const API_BASE = "https://api.alphabothq.com";
+const API_BASE = "https://alphabot-1.onrender.com";
 
 export default function AdminChinaCategoriesPage() {
   const [mounted, setMounted] = useState(false);

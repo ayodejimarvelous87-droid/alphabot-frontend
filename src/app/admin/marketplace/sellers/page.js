@@ -19,7 +19,7 @@ export default function AdminSellerApplications() {
       }
 
       const response = await fetch(
-        "https://api.alphabothq.com/admin/marketplace/sellers",
+        "https://alphabot-1.onrender.com/admin/marketplace/sellers",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -54,8 +54,8 @@ export default function AdminSellerApplications() {
     try {
       const endpoint =
         status === "approved"
-          ? `https://api.alphabothq.com/admin/marketplace/sellers/${sellerId}/approve`
-          : `https://api.alphabothq.com/admin/marketplace/sellers/${sellerId}/reject`;
+          ? `https://alphabot-1.onrender.com/admin/marketplace/sellers/${sellerId}/approve`
+          : `https://alphabot-1.onrender.com/admin/marketplace/sellers/${sellerId}/reject`;
 
       const res = await fetch(endpoint, {
         method: "PUT",
@@ -447,7 +447,7 @@ export default function AdminSellerApplications() {
                         const token = localStorage.getItem("adminToken");
 
                         const response = await fetch(
-                          `https://api.alphabothq.com/admin/marketplace/sellers/${seller._id}/review`,
+                          `https://alphabot-1.onrender.com/admin/marketplace/sellers/${seller._id}/review`,
                           {
                             method: "PUT",
                             headers: {

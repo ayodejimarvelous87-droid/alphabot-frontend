@@ -17,7 +17,7 @@ try{
 const token=localStorage.getItem("adminToken");
 
 const res=await fetch(
-  "https://api.alphabothq.com/blog-payout/pending",
+  "https://alphabot-1.onrender.com/blog-payout/pending",
   {
   headers:{
   Authorization:`Bearer ${token}`
@@ -60,7 +60,7 @@ const token=localStorage.getItem("adminToken");
 
 
 const res=await fetch(
-  `https://api.alphabothq.com/blog-payout/pay/${id}`,
+  `https://alphabot-1.onrender.com/blog-payout/pay/${id}`,
   {
   method:"PUT",
   headers:{

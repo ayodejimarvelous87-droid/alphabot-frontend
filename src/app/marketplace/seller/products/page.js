@@ -18,7 +18,7 @@ export default function SellerProductsPage() {
       return;
     }
 
-    fetch("https://api.alphabothq.com/marketplace/products/mine", {
+    fetch("https://alphabot-1.onrender.com/marketplace/products/mine", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -57,7 +57,7 @@ export default function SellerProductsPage() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        `https://api.alphabothq.com/marketplace/products/${id}`,
+        `https://alphabot-1.onrender.com/marketplace/products/${id}`,
         {
           method: "DELETE",
           headers: {

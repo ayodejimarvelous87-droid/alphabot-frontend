@@ -95,10 +95,10 @@ export default function MarketplaceOrderTrackingPage() {
     }
 
     const trackingEndpoint = isABMarketplace
-      ? `https://api.alphabothq.com/marketplace/ab/orders/${encodeURIComponent(
+      ? `https://alphabot-1.onrender.com/marketplace/ab/orders/${encodeURIComponent(
           orderId
         )}/tracking`
-      : `https://api.alphabothq.com/marketplace/orders/${encodeURIComponent(
+      : `https://alphabot-1.onrender.com/marketplace/orders/${encodeURIComponent(
           orderId
         )}/tracking`;
 
@@ -204,10 +204,10 @@ export default function MarketplaceOrderTrackingPage() {
       setConfirmReceiptError("");
 
       const confirmEndpoint = isABMarketplace
-        ? `https://api.alphabothq.com/marketplace/ab/orders/${encodeURIComponent(
+        ? `https://alphabot-1.onrender.com/marketplace/ab/orders/${encodeURIComponent(
             data.orderId
           )}/confirm-received`
-        : `https://api.alphabothq.com/marketplace/orders/${encodeURIComponent(
+        : `https://alphabot-1.onrender.com/marketplace/orders/${encodeURIComponent(
             data.orderId
           )}/confirm-received`;
 
@@ -266,7 +266,7 @@ export default function MarketplaceOrderTrackingPage() {
       setRatingError("");
 
       const response = await fetch(
-        `https://api.alphabothq.com/marketplace/ratings/${encodeURIComponent(
+        `https://alphabot-1.onrender.com/marketplace/ratings/${encodeURIComponent(
           data.productId
         )}`,
         {
@@ -325,7 +325,7 @@ export default function MarketplaceOrderTrackingPage() {
     const loadExistingRating = async () => {
       try {
         const response = await fetch(
-          `https://api.alphabothq.com/marketplace/ratings/${encodeURIComponent(
+          `https://alphabot-1.onrender.com/marketplace/ratings/${encodeURIComponent(
             productId
           )}?orderId=${encodeURIComponent(currentOrderId)}`,
           {

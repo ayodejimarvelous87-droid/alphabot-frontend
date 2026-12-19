@@ -21,7 +21,7 @@ export default function PartnerDashboard() {
     const load = async () => {
       try {
         const res = await fetch(
-          "https://api.alphabothq.com/blog-partner/dashboard",
+          "https://alphabot-1.onrender.com/blog-partner/dashboard",
           {
             headers: {
               Authorization: `Bearer ${token}`,

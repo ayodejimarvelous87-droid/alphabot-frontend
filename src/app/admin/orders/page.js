@@ -13,7 +13,7 @@ const loadOrders=async()=>{
 const token=localStorage.getItem("adminToken");
 
 const res=await fetch(
-"https://api.alphabothq.com/admin/orders",
+"https://alphabot-1.onrender.com/admin/orders",
 {
 headers:{
 Authorization:`Bearer ${token}`

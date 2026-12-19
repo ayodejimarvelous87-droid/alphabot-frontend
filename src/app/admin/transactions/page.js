@@ -18,7 +18,7 @@ export default function AdminTransactions() {
         const token = localStorage.getItem("adminToken");
 
         const res = await fetch(
-          "https://api.alphabothq.com/admin/transactions",
+          "https://alphabot-1.onrender.com/admin/transactions",
           {
             headers: {
               Authorization: `Bearer ${token}`

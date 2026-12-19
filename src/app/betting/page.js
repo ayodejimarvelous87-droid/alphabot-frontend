@@ -9,7 +9,7 @@ import Toast from "@/components/Toast";
 import SuccessCelebration from "@/components/success-celebration";
 import { authenticateWithBiometric } from "@/lib/biometric";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 export default function Page(){
 

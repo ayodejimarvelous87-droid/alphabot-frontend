@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { MARKETPLACE_CATEGORIES } from "@/lib/marketplaceCategories";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 const SHIPBUBBLE_CATEGORIES = [
   { id: 24032950, name: "Dry food and supplements" },

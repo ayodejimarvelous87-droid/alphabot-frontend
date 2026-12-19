@@ -45,7 +45,7 @@ const loadReferral=async(phone)=>{
 try{
 
 const res=await fetch(
-`https://api.alphabothq.com/referrals/${phone}`
+`https://alphabot-1.onrender.com/referrals/${phone}`
 );
 
 const data=await res.json();
@@ -61,7 +61,7 @@ setEarnings(data.earnings);
 
 
 const historyRes=await fetch(
-`https://api.alphabothq.com/referral-earnings/${phone}`
+`https://alphabot-1.onrender.com/referral-earnings/${phone}`
 );
 
 
@@ -76,7 +76,7 @@ setHistory(historyData.history || []);
 
 
 const settingsRes=await fetch(
-"https://api.alphabothq.com/settings"
+"https://alphabot-1.onrender.com/settings"
 );
 
 const settingsData=await settingsRes.json();
@@ -126,7 +126,7 @@ const token=localStorage.getItem("token");
 
 
 const res=await fetch(
-"https://api.alphabothq.com/referral-withdraw",
+"https://alphabot-1.onrender.com/referral-withdraw",
 {
 method:"POST",
 headers:{

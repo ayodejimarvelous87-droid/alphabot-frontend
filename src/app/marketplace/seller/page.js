@@ -80,7 +80,7 @@ export default function SellerProfilePage() {
       return;
     }
 
-    fetch("https://api.alphabothq.com/marketplace/sellers/payout", {
+    fetch("https://alphabot-1.onrender.com/marketplace/sellers/payout", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -101,7 +101,7 @@ export default function SellerProfilePage() {
         console.error("MARKETPLACE PAYOUT ERROR:", error);
       });
 
-    fetch("https://api.alphabothq.com/marketplace/sellers/earnings", {
+    fetch("https://alphabot-1.onrender.com/marketplace/sellers/earnings", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -116,7 +116,7 @@ export default function SellerProfilePage() {
         console.error("MARKETPLACE EARNINGS ERROR:", error);
       });
 
-    fetch("https://api.alphabothq.com/marketplace/sellers/me", {
+    fetch("https://alphabot-1.onrender.com/marketplace/sellers/me", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -252,7 +252,7 @@ export default function SellerProfilePage() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/sellers/payout",
+        "https://alphabot-1.onrender.com/marketplace/sellers/payout",
         {
           method: "PUT",
           headers: {
@@ -305,7 +305,7 @@ export default function SellerProfilePage() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/sellers/settings",
+        "https://alphabot-1.onrender.com/marketplace/sellers/settings",
         {
           method: "PUT",
           headers: {
@@ -418,7 +418,7 @@ export default function SellerProfilePage() {
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/sellers/apply",
+        "https://alphabot-1.onrender.com/marketplace/sellers/apply",
         {
           method: "POST",
           headers: {

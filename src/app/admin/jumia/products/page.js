@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { MARKETPLACE_CATEGORIES } from "@/lib/marketplaceCategories";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 export default function JumiaProductsPage() {
   const [products, setProducts] = useState([]);

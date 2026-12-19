@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_BASE = "https://api.alphabothq.com";
+const API_BASE = "https://alphabot-1.onrender.com";
 
 export default function MarketplaceWishlistButton({
   productId,

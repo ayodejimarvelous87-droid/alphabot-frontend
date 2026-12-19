@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { MARKETPLACE_CATEGORIES } from "@/lib/marketplaceCategories";
 
-const API = "https://api.alphabothq.com";
+const API = "https://alphabot-1.onrender.com";
 
 export default function EditJumiaProductPage() {
   const params = useParams();

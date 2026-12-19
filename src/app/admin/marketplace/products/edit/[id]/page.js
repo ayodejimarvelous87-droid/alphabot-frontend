@@ -65,7 +65,7 @@ export default function EditProductPage({ params }) {
       return;
     }
 
-    fetch("https://api.alphabothq.com/admin/marketplace/products", {
+    fetch("https://alphabot-1.onrender.com/admin/marketplace/products", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -235,7 +235,7 @@ export default function EditProductPage({ params }) {
       }
 
       const res = await fetch(
-        `https://api.alphabothq.com/admin/marketplace/products/${id}`,
+        `https://alphabot-1.onrender.com/admin/marketplace/products/${id}`,
         {
           method: "PUT",
           headers: {

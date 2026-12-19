@@ -144,7 +144,7 @@ export default function CheckoutPage() {
       const pickupDateString = pickupDate.toISOString().slice(0, 10);
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/orders/shipping/quote",
+        "https://alphabot-1.onrender.com/marketplace/orders/shipping/quote",
         {
           method: "POST",
           headers: {
@@ -287,7 +287,7 @@ export default function CheckoutPage() {
       const pickupDateString = pickupDate.toISOString().slice(0, 10);
 
       const res = await fetch(
-        "https://api.alphabothq.com/marketplace/orders",
+        "https://alphabot-1.onrender.com/marketplace/orders",
         {
           method: "POST",
           headers: {
@@ -325,7 +325,7 @@ export default function CheckoutPage() {
       const createdOrder = data.order;
 
       const checkoutRes = await fetch(
-        "https://api.alphabothq.com/marketplace/orders/checkout",
+        "https://alphabot-1.onrender.com/marketplace/orders/checkout",
         {
           method: "POST",
           headers: {
@@ -397,7 +397,7 @@ export default function CheckoutPage() {
       );
 
       const paymentRes = await fetch(
-        `https://api.alphabothq.com/marketplace/orders/checkout/${checkout._id}/pay`,
+        `https://alphabot-1.onrender.com/marketplace/orders/checkout/${checkout._id}/pay`,
         {
           method: "POST",
           headers: {

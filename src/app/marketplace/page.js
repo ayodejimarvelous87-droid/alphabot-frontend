@@ -9,7 +9,7 @@ import {
   getMarketplaceCategory,
 } from "@/lib/marketplaceCategories";
 
-const API_BASE = "https://api.alphabothq.com";
+const API_BASE = "https://alphabot-1.onrender.com";
 
 const categoryIcons = {
   "Phones & Tablets": "📱",
