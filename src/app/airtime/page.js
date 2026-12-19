@@ -138,6 +138,47 @@ setMessage("Processing...");
 
 const token = localStorage.getItem("token");
 
+const attemptFingerprint = JSON.stringify([
+  phone.trim().replace(/\s+/g, ""),
+  network.trim().toUpperCase(),
+  Number(amount)
+]);
+
+let attempts = {};
+
+try {
+  attempts = JSON.parse(
+    sessionStorage.getItem("alphaBotAirtimeAttempts") || "{}"
+  );
+
+  if (!attempts || typeof attempts !== "object" || Array.isArray(attempts)) {
+    attempts = {};
+  }
+} catch {
+  attempts = {};
+}
+
+const unresolvedAttemptExists = Object.keys(attempts).some(
+  fingerprint => fingerprint !== attemptFingerprint
+);
+
+if (unresolvedAttemptExists) {
+  setMessage(
+    "An earlier airtime request may still be processing. Retry that same purchase first; do not start another purchase until its status is confirmed."
+  );
+  return;
+}
+
+const idempotencyKey =
+  attempts[attemptFingerprint] || crypto.randomUUID();
+
+attempts[attemptFingerprint] = idempotencyKey;
+
+sessionStorage.setItem(
+  "alphaBotAirtimeAttempts",
+  JSON.stringify(attempts)
+);
+
 const res = await fetch(
 "https://alphabot-1.onrender.com/airtime/buy",
 {
@@ -145,7 +186,7 @@ method:"POST",
 headers:{
 "Content-Type":"application/json",
 "Authorization":`Bearer ${token}`,
-"idempotency-key": crypto.randomUUID()
+"idempotency-key": idempotencyKey
 },
 body:JSON.stringify({
 phone,
@@ -159,21 +200,46 @@ amount:Number(amount),
 const data = await res.json();
 
 
-if(res.ok){
+const transactionStatus =
+  data.status || data.transaction?.status;
+
+if ([
+  "successful",
+  "failed",
+  "refunded",
+  "cancelled"
+].includes(transactionStatus)) {
+  delete attempts[attemptFingerprint];
+
+  sessionStorage.setItem(
+    "alphaBotAirtimeAttempts",
+    JSON.stringify(attempts)
+  );
+}
+
+if([
+  "successful",
+  "pending",
+  "processing",
+  "failed",
+  "refunded",
+  "cancelled"
+].includes(transactionStatus)){
 
 sessionStorage.setItem(
   "alphaBotTransactionResult",
   JSON.stringify({
     ...data,
-    status: "successful",
-      returnPath: "/airtime"
+    status: transactionStatus,
+    returnPath: "/airtime"
   })
 );
+
 router.push("/transaction-result");
 
 }else{
 
-setMessage(`❌ ${data.message}`);
+setMessage(`❌ ${data.message || "Unable to confirm transaction status"}`);
 
 }
 

@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 export default function TransactionResultPage() {
   const router = useRouter();
   const [result, setResult] = useState(null);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [verificationMessage, setVerificationMessage] = useState("");
 
   useEffect(() => {
     let attempts = 0;
@@ -42,6 +44,78 @@ export default function TransactionResultPage() {
     };
   }, [router]);
 
+  useEffect(() => {
+    if (
+      !result ||
+      result.returnPath !== "/airtime" ||
+      !result.reference ||
+      (result.status !== "processing" &&
+        result.transaction?.status !== "processing")
+    ) return;
+
+    let cancelled = false;
+
+    const verifyAirtime = async () => {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+
+      for (let attempt = 0; attempt < 12; attempt++) {
+        if (cancelled) return;
+
+        try {
+          const response = await fetch(
+            `https://alphabot-1.onrender.com/airtime/verify/${encodeURIComponent(result.reference)}`,
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`
+              }
+            }
+          );
+
+          const data = await response.json();
+          const status = String(data.status || "").toLowerCase();
+
+          if (["successful", "refunded", "failed", "cancelled"].includes(status)) {
+            if (cancelled) return;
+
+            setResult((current) => {
+              const updated = {
+                ...current,
+                ...data,
+                status,
+                transaction: current.transaction
+                  ? { ...current.transaction, status }
+                  : current.transaction
+              };
+
+              sessionStorage.setItem(
+                "alphaBotTransactionResult",
+                JSON.stringify(updated)
+              );
+
+              return updated;
+            });
+
+            return;
+          }
+        } catch (error) {
+          console.error("Airtime verification check failed:", error);
+        }
+
+        if (attempt < 11) {
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+        }
+      }
+    };
+
+    verifyAirtime();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [result]);
+
   if (!result) {
     return (
       <main className="min-h-screen bg-[#050505] text-white flex items-center justify-center">
@@ -61,6 +135,9 @@ export default function TransactionResultPage() {
     result.status === "processing" ||
     result.transaction?.status === "processing";
 
+  const airtimeProcessing =
+    processing && result.returnPath === "/airtime";
+
   const title = successful
     ? "Transaction Successful"
     : pending
@@ -76,6 +153,58 @@ export default function TransactionResultPage() {
     : processing
     ? "..."
     : "×";
+
+  const checkAirtimeStatus = async () => {
+    if (checkingStatus || !result?.reference) return;
+
+    setCheckingStatus(true);
+    setVerificationMessage("");
+
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch(
+        `https://alphabot-1.onrender.com/airtime/verify/${encodeURIComponent(result.reference)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      const data = await response.json();
+      const status = String(data.status || "").toLowerCase();
+
+      if (["successful", "refunded", "failed", "cancelled"].includes(status)) {
+        setResult((current) => {
+          const updated = {
+            ...current,
+            ...data,
+            status,
+            transaction: current.transaction
+              ? { ...current.transaction, status }
+              : current.transaction
+          };
+
+          sessionStorage.setItem(
+            "alphaBotTransactionResult",
+            JSON.stringify(updated)
+          );
+
+          return updated;
+        });
+      } else {
+        setVerificationMessage(
+          data.message || "Your airtime request is still being verified. Please check again shortly."
+        );
+      }
+    } catch (error) {
+      setVerificationMessage("Unable to check status. Please try again.");
+    } finally {
+      setCheckingStatus(false);
+    }
+  };
 
   const done = () => {
     sessionStorage.removeItem(
@@ -141,7 +270,9 @@ export default function TransactionResultPage() {
               : pending
               ? "Your transaction has been received and is awaiting admin approval. Your wallet has not been debited."
               : processing
-              ? "Thank you for choosing AlphaBot. Your transaction is currently being processed."
+              ? airtimeProcessing
+                ? "Your airtime request is being verified. Your wallet has already been debited. Do not submit the purchase again while this request is being checked."
+                : "Thank you for choosing AlphaBot. Your transaction is currently being processed."
               : "We are sorry, but your transaction could not be completed."}
           </p>
 
@@ -230,6 +361,25 @@ export default function TransactionResultPage() {
           </div>
         )}
 
+
+        {airtimeProcessing && (
+          <section className="mt-6">
+            <button
+              type="button"
+              onClick={checkAirtimeStatus}
+              disabled={checkingStatus}
+              className="w-full py-4 rounded-2xl border border-blue-500/40 bg-blue-600/10 text-blue-300 font-bold disabled:opacity-50"
+            >
+              {checkingStatus ? "Checking status..." : "Check status"}
+            </button>
+
+            {verificationMessage && (
+              <p className="text-center text-sm text-zinc-400 mt-3">
+                {verificationMessage}
+              </p>
+            )}
+          </section>
+        )}
 
         {/* Done */}
 
