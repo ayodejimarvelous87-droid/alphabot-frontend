@@ -154,11 +154,15 @@ if(profile && !profile.message){
 setUser(profile);
 localStorage.setItem("user",JSON.stringify(profile));
 
+try {
 await listenForMessages();
 
 const fcmToken = await requestNotificationPermission();
 
-if(fcmToken){
+if(!fcmToken){
+alert("FCM token NOT generated. Permission: " + Notification.permission);
+return;
+}
 
 const registrationResponse = await fetch(
 "https://alphabot-1.onrender.com/notifications/register-token",
@@ -176,9 +180,11 @@ phone:profile.phone
 );
 
 const registrationResult = await registrationResponse.json().catch(() => ({}));
-console.log("FCM REGISTRATION STATUS:", registrationResponse.status);
-console.log("FCM REGISTRATION RESULT:", registrationResult);
 
+alert("FCM token generated. Backend status: " + registrationResponse.status + ". Result: " + JSON.stringify(registrationResult));
+
+} catch(error) {
+alert("FCM setup error: " + error.message);
 }
 
 }
