@@ -45,13 +45,6 @@ useEffect(() => {
         return;
       }
 
-      console.log("DATA PURCHASE PAYLOAD:", {
-  network: selected.network || selected.service_name,
-  providerServiceId: selected.providerServiceId,
-  variation_id: selected.variation_id,
-  provider: selected.provider
-});
-
 const res = await fetch(
         `https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,
         {
@@ -530,6 +523,7 @@ return;
 
 }
 
+console.log("DATA PURCHASE SELECTED PLAN:", selected);
 
 try{
 
