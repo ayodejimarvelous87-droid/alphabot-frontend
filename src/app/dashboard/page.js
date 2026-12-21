@@ -160,7 +160,7 @@ const fcmToken = await requestNotificationPermission();
 
 if(fcmToken){
 
-await fetch(
+const registrationResponse = await fetch(
 "https://alphabot-1.onrender.com/notifications/register-token",
 {
 method:"POST",
@@ -174,6 +174,10 @@ phone:profile.phone
 })
 }
 );
+
+const registrationResult = await registrationResponse.json().catch(() => ({}));
+console.log("FCM REGISTRATION STATUS:", registrationResponse.status);
+console.log("FCM REGISTRATION RESULT:", registrationResult);
 
 }
 
