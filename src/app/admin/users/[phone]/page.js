@@ -51,7 +51,7 @@ setData(result);
 
 }else{
 
-setMessage(result.message || "Failed");
+setMessage(`HTTP ${res.status}: ${JSON.stringify(result)}`);
 
 }
 
