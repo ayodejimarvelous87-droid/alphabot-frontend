@@ -705,9 +705,11 @@ export default function NotificationDetails() {
                 <DetailRow
                   title="Provider Status"
                   value={
-                    transaction.providerResponse?.data?.status ||
-                    transaction.status ||
-                    "-"
+                    ["failed", "failure", "unsuccessful"].includes(transactionStatus)
+                      ? "Failed"
+                      : transaction.providerResponse?.data?.status ||
+                        transaction.status ||
+                        "-"
                   }
                 />
 
