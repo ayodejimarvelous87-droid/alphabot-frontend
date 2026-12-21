@@ -126,14 +126,13 @@ export default function TransactionResultPage() {
     );
   }
 
-  const successful = result.status === "success" || result.status === "successful";
-  const pending =
-    result.status === "pending" ||
-    result.transaction?.status === "pending";
+  const finalStatus = String(
+    result.status || result.transaction?.status || ""
+  ).toLowerCase();
 
-  const processing =
-    result.status === "processing" ||
-    result.transaction?.status === "processing";
+  const successful = ["success", "successful"].includes(finalStatus);
+  const pending = finalStatus === "pending";
+  const processing = finalStatus === "processing";
 
   const airtimeProcessing =
     processing && result.returnPath === "/airtime";

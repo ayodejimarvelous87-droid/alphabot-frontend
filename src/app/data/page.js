@@ -45,7 +45,7 @@ useEffect(() => {
         return;
       }
 
-      const res = await fetch(
+const res = await fetch(
         `https://alphabot-1.onrender.com/wallet/balance/${user.phone}`,
         {
           headers: {
@@ -523,6 +523,7 @@ return;
 
 }
 
+console.log("DATA PURCHASE SELECTED PLAN:", selected);
 
 try{
 
@@ -580,8 +581,8 @@ network:
 plan:selected.data_plan || selected.name || selected.datasize,
 amount:Number(selected.display_price || selected.reseller_price || selected.price),
 provider:selected.provider,
-variation_id:
-selected.variation_id
+providerServiceId:selected.providerServiceId,
+variation_id:selected.variation_id
 })
 
 }

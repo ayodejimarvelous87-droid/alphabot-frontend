@@ -32,7 +32,7 @@ export default function EnterPin() {
   };
 
   const handleBiometric = async () => {
-    if ((service !== "data" && service !== "airtime") || processing || biometricLoading) return;
+    if (service !== "airtime" || processing || biometricLoading) return;
 
     setBiometricLoading(true);
     setBiometricError("");
@@ -47,11 +47,7 @@ export default function EnterPin() {
         throw new Error("Biometric authorization failed.");
       }
 
-      if (service === "airtime") {
-        await enterAirtimePurchase("", biometricToken);
-      } else {
-        await enterDataPurchase("", biometricToken);
-      }
+      await enterAirtimePurchase("", biometricToken);
 
     } catch (error) {
       console.error("BIOMETRIC AUTH ERROR:", error);
@@ -160,193 +156,6 @@ export default function EnterPin() {
       );
 
       router.push("/transaction-result");
-    }
-  };
-
-  const enterDataPurchase = async (
-    transactionPin = "",
-    biometricToken = ""
-  ) => {
-    if (processing) return;
-
-    setProcessing(true);
-
-    try {
-      const savedState =
-        sessionStorage.getItem("alphaBotDataPurchaseState");
-
-      if (!savedState) {
-        sessionStorage.setItem(
-          "alphaBotTransactionResult",
-          JSON.stringify({
-            status: "failed",
-            message: "Data purchase information was not found.",
-            returnPath: "/data"
-          })
-        );
-
-        router.push("/transaction-result");
-        return;
-      }
-
-      const state = JSON.parse(savedState);
-
-      const plansRes = await fetch(
-        "https://alphabot-1.onrender.com/data/plans"
-      );
-
-      if (!plansRes.ok) {
-        throw new Error("Unable to load data plans.");
-      }
-
-      const plansData = await plansRes.json();
-      const providers = plansData.providers || {};
-
-      const networkPlans =
-        state.network &&
-        providers[state.network] &&
-        typeof providers[state.network] === "object"
-          ? providers[state.network]
-          : {};
-
-      const categoryPlans =
-        state.category &&
-        Array.isArray(networkPlans[state.category])
-          ? networkPlans[state.category]
-          : Object.values(networkPlans)
-              .filter(Array.isArray)
-              .flat();
-
-      const searchText =
-        String(state.search || "").toLowerCase();
-
-      const filteredPlans = categoryPlans.filter((plan) => {
-        const text = (
-          plan.data_plan ||
-          plan.name ||
-          plan.size ||
-          plan.datasize ||
-          ""
-        ).toLowerCase();
-
-        return text.includes(searchText);
-      });
-
-      const selected =
-        filteredPlans.find((plan) =>
-          String(plan.provider || "").toLowerCase() ===
-            String(state.selectedProvider || "").toLowerCase() &&
-          String(
-            plan.variation_id ||
-            plan.providerPlanId ||
-            plan.id ||
-            ""
-          ) ===
-            String(state.selectedVariationId || "")
-        ) ||
-        filteredPlans[Number(state.selectedPlan)];
-
-      if (!selected) {
-        sessionStorage.setItem(
-          "alphaBotTransactionResult",
-          JSON.stringify({
-            status: "failed",
-            message: "Selected data plan was not found.",
-            returnPath: "/data"
-          })
-        );
-
-        sessionStorage.removeItem(
-          "alphaBotDataPurchaseState"
-        );
-
-        router.push("/transaction-result");
-        return;
-      }
-
-      const token = localStorage.getItem("token");
-
-      const res = await fetch(
-        "https://alphabot-1.onrender.com/data/buy",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`,
-            "Idempotency-Key":
-              typeof crypto !== "undefined" &&
-              crypto.randomUUID
-                ? crypto.randomUUID()
-                : `${Date.now()}-${Math.random()}`
-          },
-          body: JSON.stringify({
-            phone: state.phone,
-            network:
-              selected.network ||
-              selected.service_name ||
-              "",
-            plan:
-              selected.data_plan ||
-              selected.name ||
-              selected.datasize,
-            amount: Number(
-              selected.display_price ||
-              selected.reseller_price ||
-              selected.price
-            ),
-            pin: transactionPin || undefined,
-            biometricToken:
-              biometricToken || undefined,
-            provider: selected.provider,
-            variation_id: selected.variation_id
-          })
-        }
-      );
-
-      const result = await res.json();
-
-      sessionStorage.setItem(
-        "alphaBotTransactionResult",
-        JSON.stringify({
-          ...result,
-          status:
-            result.status ||
-            result.transaction?.status ||
-            (res.ok ? "success" : "failed"),
-          returnPath: "/data"
-        })
-      );
-
-      sessionStorage.removeItem(
-        "alphaBotDataPurchaseState"
-      );
-
-      clearBiometricToken();
-
-      router.push("/transaction-result");
-
-    } catch (error) {
-      console.error("DATA PURCHASE ERROR:", error);
-
-      clearBiometricToken();
-
-      sessionStorage.setItem(
-        "alphaBotTransactionResult",
-        JSON.stringify({
-          status: "failed",
-          message: error?.message || "Connection error",
-          returnPath: "/data"
-        })
-      );
-
-      sessionStorage.removeItem(
-        "alphaBotDataPurchaseState"
-      );
-
-      router.push("/transaction-result");
-
-    } finally {
-      setProcessing(false);
     }
   };
 
@@ -537,13 +346,6 @@ export default function EnterPin() {
         router.push("/transaction-result");
       }
 
-      return;
-    }
-
-    if (service === "data") {
-      if (pin.length !== 4) return;
-
-      await enterDataPurchase(pin, "");
       return;
     }
 
@@ -1055,7 +857,7 @@ export default function EnterPin() {
 
         <div className="text-center mb-8">
 
-          {(service === "airtime" || service === "data" || service === "electricity" || service === "tv" || service === "betting" || service === "exam-pin" || service === "recharge-pin") && processing && (
+          {(service === "airtime" || service === "electricity" || service === "tv" || service === "betting" || service === "exam-pin" || service === "recharge-pin") && processing && (
             <div className="mb-5 text-sm font-bold text-blue-600 dark:text-blue-400">
               Processing transaction...
             </div>
@@ -1127,7 +929,7 @@ export default function EnterPin() {
 
         </div>
 
-        {(service === "data" || service === "airtime") && (
+        {(service === "airtime") && (
           <div className="w-full max-w-xs mt-5">
             <button
               type="button"

@@ -172,96 +172,7 @@ export default function Profile() {
 
                 </div>
 
-                {/* MEMBERSHIP BADGE */}
-                {(() => {
-                  const tier =
-                    String(user?.accountTier || "normal").toLowerCase();
 
-                  const isGold = tier === "gold";
-                  const isSilver = tier === "silver";
-
-                  const accent = isGold
-                    ? "#D4AF37"
-                    : isSilver
-                      ? "#C0C0C0"
-                      : "#71717A";
-
-                  const label = isGold
-                    ? "GOLD"
-                    : isSilver
-                      ? "SILVER"
-                      : "USER";
-
-                  return (
-                    <div className="shrink-0 flex flex-col items-center">
-                      <div
-                        className="relative w-14 h-14 rounded-full flex items-center justify-center"
-                        style={{
-                          border: `1px solid ${accent}`,
-                          boxShadow: `0 0 22px ${accent}22`
-                        }}
-                      >
-                        <div
-                          className="absolute inset-1 rounded-full border"
-                          style={{ borderColor: `${accent}55` }}
-                        />
-
-                        <svg
-                          viewBox="0 0 100 100"
-                          className="w-10 h-10"
-                          aria-label="Panther membership emblem"
-                        >
-                          <path
-                            d="M18 35 L13 15 L31 23 C36 20 42 18 50 18 C58 18 64 20 69 23 L87 15 L82 35 C87 42 88 52 85 62 C82 74 72 83 60 87 C56 89 53 91 50 94 C47 91 44 89 40 87 C28 83 18 74 15 62 C12 52 13 42 18 35 Z"
-                            fill="#050505"
-                            stroke={accent}
-                            strokeWidth="2"
-                            strokeLinejoin="round"
-                          />
-
-                          <path
-                            d="M25 39 C32 30 41 27 50 27 C59 27 68 30 75 39 C68 35 61 34 50 34 C39 34 32 35 25 39 Z"
-                            fill="#18181B"
-                          />
-
-                          <path
-                            d="M25 47 C30 43 37 43 43 47 C38 51 31 51 25 47 Z"
-                            fill={accent}
-                          />
-
-                          <path
-                            d="M57 47 C63 43 70 43 75 47 C69 51 62 51 57 47 Z"
-                            fill={accent}
-                          />
-
-                          <path
-                            d="M43 58 Q50 54 57 58 L54 63 Q50 66 46 63 Z"
-                            fill={accent}
-                          />
-
-                          <path
-                            d="M31 61 C37 67 43 69 50 69 C57 69 63 67 69 61 C66 72 59 77 50 77 C41 77 34 72 31 61 Z"
-                            fill="#111113"
-                          />
-
-                          <path
-                            d="M38 70 Q50 76 62 70 Q58 82 50 84 Q42 82 38 70 Z"
-                            fill="#050505"
-                            stroke={accent}
-                            strokeWidth="1"
-                          />
-                        </svg>
-                      </div>
-
-                      <span
-                        className="text-[7px] font-black tracking-[0.18em] mt-1"
-                        style={{ color: accent }}
-                      >
-                        {label}
-                      </span>
-                    </div>
-                  );
-                })()}
 
               </div>
 
@@ -322,33 +233,7 @@ export default function Profile() {
 
             </section>
 
-            {/* MEMBERSHIP */}
-            <Link
-              href="/account-upgrade"
-              className="group relative overflow-hidden block bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-zinc-800 rounded-[26px] p-5 active:scale-[0.99] transition"
-            >
-              <div className="absolute right-0 top-0 w-28 h-28 bg-yellow-400/10 blur-3xl rounded-full" />
 
-              <div className="relative flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-[9px] font-black uppercase tracking-[0.18em] text-yellow-500">
-                    Membership
-                  </p>
-
-                  <h2 className="text-lg font-black mt-1">
-                    Upgrade your AlphaBot
-                  </h2>
-
-                  <p className="text-xs text-zinc-500 mt-1">
-                    Unlock more benefits and premium features.
-                  </p>
-                </div>
-
-                <span className="shrink-0 w-11 h-11 rounded-2xl bg-yellow-400 text-black flex items-center justify-center font-black text-lg">
-                  ↑
-                </span>
-              </div>
-            </Link>
 
             {/* ACCOUNT */}
             <section>
