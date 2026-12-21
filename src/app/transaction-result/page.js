@@ -127,7 +127,7 @@ export default function TransactionResultPage() {
   }
 
   const finalStatus = String(
-    result.transaction?.status || result.status || ""
+    result.status || result.transaction?.status || ""
   ).toLowerCase();
 
   const successful = ["success", "successful"].includes(finalStatus);

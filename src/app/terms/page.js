@@ -30,7 +30,7 @@ these terms, please do not use AlphaBot.
 <p className="text-zinc-600 dark:text-zinc-400 mt-3 leading-7">
 AlphaBot provides digital services that may include wallet
 funding, airtime and data purchases, transfers, referral
-features, membership benefits, AI assistance and customer
+features, AI assistance and customer
 support.
 </p>
 
