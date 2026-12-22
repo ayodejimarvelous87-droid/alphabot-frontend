@@ -79,7 +79,7 @@ export const requestNotificationPermission = async()=>{
     messaging,
     {
       vapidKey:
-      "BOjqXybfZjY6sV2EtJPbfu-ZVuBbp7UvMrqIfMdxWNdkgHRO3bKhk-sLsHZmj67LXABJdZGs_gyUM_0_b66FSe8",
+      "BOjqXybfZjY6vS2EtJPbfu-ZVuBbp7UvMrqIfMdxWNdkgHRO3bKhk-sLsHZmj67LXABJdZGs_gyUM_0_b66FSe8",
       serviceWorkerRegistration: registration
     }
   );
