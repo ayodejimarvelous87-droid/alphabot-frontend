@@ -593,8 +593,6 @@ export default function ProductPage({ params }) {
         </div>
       </div>
 
-      </div>
-
     </main>
   );
 }
