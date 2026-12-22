@@ -8,6 +8,7 @@ export default function ProductPage({ params }) {
   const { id } = use(params);
 
   const [mounted, setMounted] = useState(false);
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState("");
   const [ratingSummary, setRatingSummary] = useState({
@@ -286,7 +287,7 @@ export default function ProductPage({ params }) {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-zinc-50 dark:bg-[#0b0b0b] text-zinc-950 dark:text-white pb-10">
+    <main className="min-h-screen overflow-x-hidden bg-zinc-50 dark:bg-[#0b0b0b] text-zinc-950 dark:text-white pb-28">
 
       {/* HEADER */}
 
@@ -465,9 +466,30 @@ export default function ProductPage({ params }) {
             Description
           </h2>
 
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-6 mt-2 break-words [overflow-wrap:anywhere]">
-            {product.description || "No description provided."}
-          </p>
+          {(() => {
+            const description = product.description || "No description provided.";
+            const isLong = description.length > 220;
+
+            return (
+              <>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-6 mt-2 break-words [overflow-wrap:anywhere] whitespace-pre-line">
+                  {isLong && !descriptionExpanded
+                    ? `${description.slice(0, 220).trimEnd()}...`
+                    : description}
+                </p>
+
+                {isLong && (
+                  <button
+                    type="button"
+                    onClick={() => setDescriptionExpanded((value) => !value)}
+                    className="mt-2 text-xs font-black text-yellow-500"
+                  >
+                    {descriptionExpanded ? "Read less" : "Read more"}
+                  </button>
+                )}
+              </>
+            );
+          })()}
 
         </section>
 
@@ -552,30 +574,24 @@ export default function ProductPage({ params }) {
         </section>
 
 
-        {/* ACTIONS */}
+      </div>
 
-        <section className="mt-6 grid grid-cols-[auto_1fr_1fr] gap-3">
-
+      {/* FLOATING CART BAR */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#111111]/95 backdrop-blur-xl px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
+        <div className="max-w-2xl mx-auto flex items-center gap-3">
           <MarketplaceWishlistButton
             productId={product?._id}
-            className="h-12 w-12"
+            className="h-12 w-12 shrink-0"
           />
 
           <button
             onClick={addToCart}
-            className="h-12 rounded-2xl bg-white dark:bg-[#151515] border border-zinc-200 dark:border-zinc-800 font-black text-xs active:scale-95 transition"
+            className="h-12 flex-1 rounded-2xl bg-yellow-400 text-black font-black text-sm active:scale-[0.98] transition"
           >
-            🛒 Add to cart
+            🛒 ADD TO CART
           </button>
-
-          <button
-            onClick={addToCart}
-            className="h-12 rounded-2xl bg-yellow-400 text-black font-black text-xs active:scale-95 transition"
-          >
-            Buy now →
-          </button>
-
-        </section>
+        </div>
+      </div>
 
       </div>
 
