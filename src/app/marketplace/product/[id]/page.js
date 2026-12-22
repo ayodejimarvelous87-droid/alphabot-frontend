@@ -100,10 +100,15 @@ export default function ProductPage({ params }) {
 
     const isABMarketplace = product.sourceType === "jumia";
     const sellerId = product.seller?._id;
+    const token = localStorage.getItem("token");
+    const followHeaders = token
+      ? { Authorization: `Bearer ${token}` }
+      : {};
 
     if (isABMarketplace) {
       fetch(
-        "https://alphabot-1.onrender.com/marketplace/follows/ab-marketplace"
+        "https://alphabot-1.onrender.com/marketplace/follows/ab-marketplace",
+        { headers: followHeaders }
       )
         .then((res) => res.json())
         .then((data) => {
@@ -126,7 +131,8 @@ export default function ProductPage({ params }) {
     }
 
     fetch(
-      `https://alphabot-1.onrender.com/marketplace/follows/seller/${sellerId}`
+      `https://alphabot-1.onrender.com/marketplace/follows/seller/${sellerId}`,
+      { headers: followHeaders }
     )
       .then((res) => res.json())
       .then((data) => {
@@ -508,8 +514,8 @@ export default function ProductPage({ params }) {
                   {followLoading
                     ? "..."
                     : followSummary.isFollowing
-                    ? "♥ Following"
-                    : "♡ Follow"}
+                    ? "UNFOLLOW"
+                    : "♡ FOLLOW"}
                 </button>
               )}
 
