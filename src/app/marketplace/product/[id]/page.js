@@ -446,54 +446,6 @@ export default function ProductPage({ params }) {
             </span>
           </div>
 
-          {Number.isInteger(Number(product.deliveryDays)) &&
-            Number(product.deliveryDays) >= 1 && (
-              <div className="mt-4 rounded-2xl bg-white dark:bg-[#151515] border border-zinc-200 dark:border-zinc-800 p-4">
-                <p className="text-[9px] font-black tracking-[0.16em] uppercase text-yellow-500">
-                  DELIVERY
-                </p>
-
-                <p className="text-sm font-black mt-1">
-                  🚚 {product.deliveryDays}{" "}
-                  {Number(product.deliveryDays) === 1 ? "day" : "days"}
-                </p>
-              </div>
-            )}
-
-          <div className="h-px bg-zinc-200 dark:bg-zinc-800 my-5" />
-
-          <h2 className="text-sm font-black">
-            Description
-          </h2>
-
-          {(() => {
-            const description = product.description || "No description provided.";
-            const isLong = description.length > 220;
-
-            return (
-              <>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-6 mt-2 break-words [overflow-wrap:anywhere] whitespace-pre-line">
-                  {isLong && !descriptionExpanded
-                    ? `${description.slice(0, 220).trimEnd()}...`
-                    : description}
-                </p>
-
-                {isLong && (
-                  <button
-                    type="button"
-                    onClick={() => setDescriptionExpanded((value) => !value)}
-                    className="mt-2 text-xs font-black text-yellow-500"
-                  >
-                    {descriptionExpanded ? "Read less" : "Read more"}
-                  </button>
-                )}
-              </>
-            );
-          })()}
-
-        </section>
-
-
         {/* STORE */}
 
         <section className="mt-6">
@@ -572,6 +524,42 @@ export default function ProductPage({ params }) {
           </div>
 
         </section>
+
+          <div className="h-px bg-zinc-200 dark:bg-zinc-800 my-5" />
+
+          <h2 className="text-sm font-black">
+            Description
+          </h2>
+
+          {(() => {
+            const description = product.description || "No description provided.";
+            const isLong = description.length > 220;
+
+            return (
+              <>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-6 mt-2 break-words [overflow-wrap:anywhere] whitespace-pre-line">
+                  {isLong && !descriptionExpanded
+                    ? `${description.slice(0, 220).trimEnd()}...`
+                    : description}
+                </p>
+
+                {isLong && (
+                  <button
+                    type="button"
+                    onClick={() => setDescriptionExpanded((value) => !value)}
+                    className="mt-2 text-xs font-black text-yellow-500"
+                  >
+                    {descriptionExpanded ? "Read less" : "Read more"}
+                  </button>
+                )}
+              </>
+            );
+          })()}
+
+        </section>
+
+
+
 
 
       </div>
