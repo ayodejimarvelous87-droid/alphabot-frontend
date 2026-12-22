@@ -160,7 +160,7 @@ await listenForMessages();
 const fcmToken = await requestNotificationPermission();
 
 if(!fcmToken){
-alert("FCM token NOT generated. Permission: " + Notification.permission);
+
 return;
 }
 
@@ -181,10 +181,10 @@ phone:profile.phone
 
 const registrationResult = await registrationResponse.json().catch(() => ({}));
 
-alert("FCM token generated. Backend status: " + registrationResponse.status + ". Result: " + JSON.stringify(registrationResult));
+
 
 } catch(error) {
-alert("FCM setup error: " + error.message);
+console.error("FCM setup error:", error);
 }
 
 }
