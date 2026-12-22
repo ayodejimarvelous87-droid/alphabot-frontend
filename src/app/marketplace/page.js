@@ -224,9 +224,9 @@ export default function Marketplace() {
           );
         }
 
-        const responses = await Promise.all(requests);
+        const responses = await Promise.all(requests.map(request => request.catch(() => null)));
         const results = await Promise.all(
-          responses.map((response) => response.json())
+          responses.map((response) => response ? response.json().catch(() => ({})) : Promise.resolve({}))
         );
 
         const [allResult, popularResult, topRatedResult, recentResult] =
