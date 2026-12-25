@@ -171,8 +171,8 @@ export default function TransactionResultPage() {
 
   const description =
     data.plan ||
-    transaction.description ||
     result.plan ||
+    transaction.description ||
     result.service ||
     "AlphaBot transaction";
 
@@ -191,6 +191,7 @@ export default function TransactionResultPage() {
     transaction.createdAt ||
     data.createdAt ||
     result.createdAt ||
+    result.purchaseDate ||
     result.date;
 
   const formattedDate = dateValue
@@ -299,36 +300,36 @@ export default function TransactionResultPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-8 sm:py-12 text-slate-800">
-      <div className="max-w-lg mx-auto">
+    <main className="min-h-screen bg-[#f3f6f5] px-3 py-5 sm:px-5 sm:py-8 text-slate-800 flex items-center justify-center">
+      <div className="w-full max-w-md mx-auto">
 
-        <div className="text-center mb-7 print:hidden">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white text-xl font-black tracking-tight shadow-lg">
+        <div className="flex items-center justify-center gap-2 mb-4 print:hidden">
+          <div className="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center text-sm font-black shadow-md">
             AB
           </div>
-          <p className="text-sm font-bold tracking-wide mt-3 text-slate-600">
+          <span className="text-sm font-black tracking-[0.18em] text-slate-700">
             ALPHABOT
-          </p>
+          </span>
         </div>
 
-        <section className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <section className="receipt-card bg-white rounded-[28px] overflow-hidden border border-slate-200/80 shadow-[0_18px_55px_rgba(15,23,42,0.10)]">
 
-          <div className={`px-6 py-8 text-center text-white ${
+          <div className={`px-5 py-5 text-center text-white ${
             successful
-              ? "bg-emerald-600"
+              ? "bg-gradient-to-br from-emerald-500 to-emerald-700"
               : pending || processing || unknown
-                ? "bg-amber-500"
-                : "bg-red-600"
+                ? "bg-gradient-to-br from-amber-400 to-amber-600"
+                : "bg-gradient-to-br from-rose-500 to-red-700"
           }`}>
-            <div className="mx-auto w-16 h-16 rounded-full border-2 border-white/50 flex items-center justify-center text-4xl font-bold mb-4">
+            <div className="mx-auto w-11 h-11 rounded-full border border-white/50 bg-white/10 flex items-center justify-center text-2xl font-bold mb-2">
               {successful ? "✓" : pending || processing || unknown ? "…" : "×"}
             </div>
 
-            <h1 className="text-2xl font-black">
+            <h1 className="text-xl font-black tracking-tight">
               {title}
             </h1>
 
-            <p className="text-sm text-white/90 mt-2">
+            <p className="text-xs text-white/90 mt-1">
               {successful
                 ? "Your transaction has been completed successfully."
                 : pending
@@ -338,108 +339,85 @@ export default function TransactionResultPage() {
                       ? "Your airtime purchase is being verified. Please do not purchase again."
                       : "Your transaction is currently being processed."
                     : failed
-                      ? "This transaction was not completed."
+                      ? finalStatus === "refunded"
+                        ? "The purchase failed. Your wallet has been refunded."
+                        : "This transaction was not completed."
                       : "We have not received a confirmed transaction status yet."}
             </p>
 
-            <span className="inline-block mt-4 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-black tracking-widest">
+            <span className="inline-flex mt-3 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-[10px] font-black tracking-[0.18em]">
               {statusLabel}
             </span>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="px-5 py-5 sm:px-6">
 
-            <div className="text-center pb-7 border-b border-dashed border-slate-300">
-              <p className="text-xs uppercase tracking-widest font-bold text-slate-400">
+            <div className="text-center pb-4 border-b border-dashed border-slate-200">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400">
                 Transaction Amount
               </p>
-
-              <h2 className="text-4xl font-black text-slate-900 mt-3">
+              <h2 className="text-3xl font-black tracking-tight text-slate-950 mt-1.5">
                 {formatMoney(amount)}
               </h2>
-
-              <p className="text-sm text-slate-500 mt-2">
+              <p className="text-xs font-semibold text-slate-500 mt-1">
                 {description}
               </p>
             </div>
 
-            <div className="py-6 space-y-5">
-
-              <div className="flex justify-between gap-4">
-                <span className="text-sm text-slate-500">Recipient</span>
-                <span className="text-sm font-bold text-right break-all">
-                  {phone || "Not available"}
-                </span>
-              </div>
-
-              <div className="flex justify-between gap-4">
-                <span className="text-sm text-slate-500">Network</span>
-                <span className="text-sm font-bold text-right">
-                  {network || "Not available"}
-                </span>
-              </div>
-
-              <div className="flex justify-between gap-4">
-                <span className="text-sm text-slate-500">Transaction ID</span>
-                <span className="text-xs font-bold text-right break-all max-w-[60%]">
-                  {reference || transaction._id || "Not available"}
-                </span>
-              </div>
-
-              <div className="flex justify-between gap-4">
-                <span className="text-sm text-slate-500">Date & Time</span>
-                <span className="text-sm font-bold text-right">
-                  {formattedDate}
-                </span>
-              </div>
-
-              <div className="border-t border-dashed border-slate-300 pt-5 space-y-4">
-                <div className="flex justify-between gap-4">
-                  <span className="text-sm text-slate-500">Initial Balance</span>
-                  <span className="text-sm font-bold">
-                    {formatMoney(balanceBefore)}
+            <div className="py-4 space-y-3">
+              {[
+                ["Recipient", phone || "Not available"],
+                ["Network", network || "Not available"],
+                ["Transaction ID", reference || transaction._id || "Not available"],
+                ["Date & Time", formattedDate]
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-start justify-between gap-3">
+                  <span className="text-xs text-slate-400 font-medium shrink-0">
+                    {label}
+                  </span>
+                  <span className={`text-xs font-bold text-slate-800 text-right ${
+                    label === "Transaction ID" ? "break-all max-w-[62%]" : "max-w-[65%]"
+                  }`}>
+                    {value}
                   </span>
                 </div>
+              ))}
+            </div>
 
-                <div className="flex justify-between gap-4">
-                  <span className="text-sm text-slate-500">New Balance</span>
-                  <span className="text-sm font-bold text-emerald-700">
-                    {formatMoney(balanceAfter)}
-                  </span>
-                </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-100 px-4 py-3 space-y-3">
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-xs text-slate-500">Initial Balance</span>
+                <span className="text-xs font-bold text-slate-800">
+                  {formatMoney(balanceBefore)}
+                </span>
               </div>
-
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-xs text-slate-500">New Balance</span>
+                <span className="text-xs font-black text-emerald-700">
+                  {formatMoney(balanceAfter)}
+                </span>
+              </div>
             </div>
 
             {result.message && (
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 mb-6">
-                <p className="text-xs uppercase tracking-widest font-bold text-slate-400 mb-2">
-                  Transaction Details
-                </p>
-                <p className="text-sm text-slate-600 leading-6">
+              <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   {result.message}
                 </p>
               </div>
             )}
 
             {result.epin?.pins?.length > 0 && (
-              <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 mb-6">
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="font-black text-slate-800">
-                    Recharge PIN
-                  </h2>
-                  <span className="text-xs font-bold text-emerald-700">
-                    READY
-                  </span>
+              <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 mt-3">
+                <div className="flex justify-between items-center mb-3">
+                  <h2 className="text-sm font-black text-slate-800">Recharge PIN</h2>
+                  <span className="text-[10px] font-bold text-emerald-700">READY</span>
                 </div>
-
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {result.epin.pins.map((item, index) => (
                     <div key={index} className="bg-white rounded-lg p-3">
-                      <p className="text-xs text-slate-400">
-                        PIN {index + 1}
-                      </p>
-                      <p className="font-black text-lg tracking-wider break-all mt-1">
+                      <p className="text-[10px] text-slate-400">PIN {index + 1}</p>
+                      <p className="font-black text-base tracking-wider break-all mt-1">
                         {item.pin || item}
                       </p>
                     </div>
@@ -449,37 +427,35 @@ export default function TransactionResultPage() {
             )}
 
             {airtimeProcessing && (
-              <section className="mb-6 print:hidden">
+              <section className="mt-3 print:hidden">
                 <button
                   type="button"
                   onClick={checkAirtimeStatus}
                   disabled={checkingStatus}
-                  className="w-full py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 font-bold disabled:opacity-50"
+                  className="w-full py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold disabled:opacity-50"
                 >
                   {checkingStatus ? "Checking status..." : "Check Airtime Status"}
                 </button>
-
                 {verificationMessage && (
-                  <p className="text-center text-sm text-slate-500 mt-3">
+                  <p className="text-center text-xs text-slate-500 mt-2">
                     {verificationMessage}
                   </p>
                 )}
               </section>
             )}
 
-            <div className="grid grid-cols-2 gap-3 print:hidden">
+            <div className="grid grid-cols-2 gap-2.5 mt-4 print:hidden">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50"
+                className="py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 transition"
               >
                 Print / Save PDF
               </button>
-
               <button
                 type="button"
                 onClick={shareReceipt}
-                className="py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800"
+                className="py-3 rounded-xl bg-slate-950 text-white font-bold text-xs hover:bg-slate-800 transition"
               >
                 Share Receipt
               </button>
@@ -488,16 +464,16 @@ export default function TransactionResultPage() {
             <button
               type="button"
               onClick={done}
-              className="w-full mt-4 py-4 rounded-xl bg-emerald-600 text-white font-black text-base hover:bg-emerald-700 active:scale-[0.99] transition print:hidden"
+              className="w-full mt-2.5 py-3 rounded-xl bg-emerald-600 text-white font-black text-sm hover:bg-emerald-700 active:scale-[0.99] transition print:hidden"
             >
               Back to Dashboard
             </button>
 
-            <div className="text-center mt-8 pt-5 border-t border-slate-100">
-              <p className="text-sm font-black tracking-wide text-emerald-700">
+            <div className="text-center mt-4 pt-3 border-t border-slate-100">
+              <p className="text-[10px] font-black tracking-[0.14em] text-emerald-700">
                 THANK YOU FOR PATRONIZING ALPHABOT!
               </p>
-              <p className="text-xs text-slate-400 mt-2 font-medium">
+              <p className="text-[10px] text-slate-400 mt-1 font-medium">
                 Powering Possibilities.
               </p>
             </div>
@@ -515,12 +491,14 @@ export default function TransactionResultPage() {
           main {
             background: white !important;
             padding: 0 !important;
+            min-height: auto !important;
           }
-          section {
+          .receipt-card {
             box-shadow: none !important;
+            border: 1px solid #e2e8f0 !important;
           }
           @page {
-            margin: 12mm;
+            margin: 10mm;
           }
         }
       `}</style>

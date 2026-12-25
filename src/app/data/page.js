@@ -538,6 +538,19 @@ const token =
 localStorage.getItem("token");
 
 
+const purchaseDetails = {
+  purchaseDate: new Date().toISOString(),
+  phone: (() => {
+    let digits = String(phone || "").replace(/\D/g, "");
+    if (digits.startsWith("234")) digits = digits.slice(3);
+    if (digits.startsWith("0")) digits = digits.slice(1);
+    return digits ? "+234" + digits.slice(0, 10) : "";
+  })(),
+  network: selected.network || selected.service_name || "",
+  plan: selected.data_plan || selected.name || selected.datasize || "",
+  amount: Number(selected.display_price || selected.reseller_price || selected.price)
+};
+
 const res = await fetch(
 
 "https://alphabot-1.onrender.com/data/buy",
@@ -561,25 +574,10 @@ typeof crypto !== "undefined" && crypto.randomUUID
 },
 
 body:JSON.stringify({
-phone: (() => {
-  let digits = String(phone || "").replace(/\D/g, "");
-
-  if (digits.startsWith("234")) {
-    digits = digits.slice(3);
-  }
-
-  if (digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-
-  return digits ? "+234" + digits.slice(0, 10) : "";
-})(),
-network:
-  selected.network ||
-  selected.service_name ||
-  "",
-plan:selected.data_plan || selected.name || selected.datasize,
-amount:Number(selected.display_price || selected.reseller_price || selected.price),
+phone: purchaseDetails.phone,
+network: purchaseDetails.network,
+plan: purchaseDetails.plan,
+amount: purchaseDetails.amount,
 provider:selected.provider,
 providerServiceId:selected.providerServiceId,
 variation_id:selected.variation_id
@@ -597,6 +595,11 @@ sessionStorage.setItem(
   "alphaBotTransactionResult",
   JSON.stringify({
     ...result,
+    phone: result.phone || result.data?.phone || result.transaction?.dataPhone || purchaseDetails.phone,
+    network: result.network || result.data?.network || result.transaction?.network || purchaseDetails.network,
+    plan: result.plan || result.data?.plan || purchaseDetails.plan,
+    amount: result.amount ?? result.data?.amount ?? result.transaction?.amount ?? purchaseDetails.amount,
+    purchaseDate: result.purchaseDate || purchaseDetails.purchaseDate,
     status:
       result.status ||
       result.transaction?.status ||
