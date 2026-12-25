@@ -17,13 +17,10 @@ export default function TransactionResultPage() {
       attempts++;
 
       try {
-        const saved =
-          sessionStorage.getItem("alphaBotTransactionResult");
+        const saved = sessionStorage.getItem("alphaBotTransactionResult");
 
         if (saved) {
-          const parsed = JSON.parse(saved);
-
-          setResult(parsed);
+          setResult(JSON.parse(saved));
           return;
         }
       } catch (error) {
@@ -118,10 +115,8 @@ export default function TransactionResultPage() {
 
   if (!result) {
     return (
-      <main className="min-h-screen bg-[#050505] text-white flex items-center justify-center">
-        <p className="text-zinc-500">
-          Loading...
-        </p>
+      <main className="min-h-screen bg-slate-100 flex items-center justify-center">
+        <p className="text-slate-500">Loading receipt...</p>
       </main>
     );
   }
@@ -133,6 +128,8 @@ export default function TransactionResultPage() {
   const successful = ["success", "successful"].includes(finalStatus);
   const pending = finalStatus === "pending";
   const processing = finalStatus === "processing";
+  const failed = ["failed", "refunded", "cancelled"].includes(finalStatus);
+  const unknown = !successful && !pending && !processing && !failed;
 
   const airtimeProcessing =
     processing && result.returnPath === "/airtime";
@@ -140,21 +137,116 @@ export default function TransactionResultPage() {
   const title = successful
     ? "Transaction Successful"
     : pending
-    ? "Awaiting Admin Approval"
-    : processing
-    ? "Transaction Processing"
-    : "Transaction Failed";
+      ? "Awaiting Approval"
+      : processing
+        ? "Transaction Processing"
+        : failed
+          ? "Transaction Not Completed"
+          : "Transaction Status Unconfirmed";
 
-  const icon = successful
-    ? "✓"
+  const statusLabel = successful
+    ? "SUCCESSFUL"
     : pending
-    ? "⏳"
-    : processing
-    ? "..."
-    : "×";
+      ? "PENDING"
+      : processing
+        ? "PROCESSING"
+        : failed
+          ? finalStatus.toUpperCase()
+          : "UNCONFIRMED";
+
+  const transaction = result.transaction || {};
+  const data = result.data || {};
+
+  const amount = transaction.amount ?? data.amount ?? result.amount;
+  const phone =
+    data.phone ||
+    transaction.dataPhone ||
+    transaction.phone ||
+    result.phone;
+
+  const network =
+    data.network ||
+    transaction.network ||
+    result.network;
+
+  const description =
+    data.plan ||
+    transaction.description ||
+    result.plan ||
+    result.service ||
+    "AlphaBot transaction";
+
+  const reference =
+    result.reference ||
+    transaction.reference ||
+    data.reference;
+
+  const balanceBefore = transaction.balanceBefore;
+  const balanceAfter =
+    result.balance ??
+    result.balanceAfter ??
+    transaction.balanceAfter;
+
+  const dateValue =
+    transaction.createdAt ||
+    data.createdAt ||
+    result.createdAt ||
+    result.date;
+
+  const formattedDate = dateValue
+    ? new Date(dateValue).toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      })
+    : "Not available";
+
+  const formatMoney = (value) => {
+    const number = Number(value);
+
+    return Number.isFinite(number)
+      ? `₦${number.toLocaleString("en-NG", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`
+      : "Not available";
+  };
+
+  const done = () => {
+    sessionStorage.removeItem("alphaBotTransactionResult");
+    router.push(result.returnPath || "/dashboard");
+  };
+
+  const shareReceipt = async () => {
+    const receiptText = [
+      "ALPHABOT TRANSACTION RECEIPT",
+      `Status: ${statusLabel}`,
+      `Amount: ${formatMoney(amount)}`,
+      `Service: ${description}`,
+      `Recipient: ${phone || "N/A"}`,
+      `Network: ${network || "N/A"}`,
+      `Reference: ${reference || "N/A"}`,
+      `Date: ${formattedDate}`
+    ].join("\n");
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "AlphaBot Transaction Receipt",
+          text: receiptText
+        });
+      } else {
+        await navigator.clipboard.writeText(receiptText);
+        setVerificationMessage("Receipt details copied.");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        setVerificationMessage("Unable to share receipt.");
+      }
+    }
+  };
 
   const checkAirtimeStatus = async () => {
-    if (checkingStatus || !result?.reference) return;
+    if (checkingStatus || !reference) return;
 
     setCheckingStatus(true);
     setVerificationMessage("");
@@ -163,7 +255,7 @@ export default function TransactionResultPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `https://alphabot-1.onrender.com/airtime/verify/${encodeURIComponent(result.reference)}`,
+        `https://alphabot-1.onrender.com/airtime/verify/${encodeURIComponent(reference)}`,
         {
           method: "POST",
           headers: {
@@ -172,14 +264,14 @@ export default function TransactionResultPage() {
         }
       );
 
-      const data = await response.json();
-      const status = String(data.status || "").toLowerCase();
+      const responseData = await response.json();
+      const status = String(responseData.status || "").toLowerCase();
 
       if (["successful", "refunded", "failed", "cancelled"].includes(status)) {
         setResult((current) => {
           const updated = {
             ...current,
-            ...data,
+            ...responseData,
             status,
             transaction: current.transaction
               ? { ...current.transaction, status }
@@ -195,7 +287,8 @@ export default function TransactionResultPage() {
         });
       } else {
         setVerificationMessage(
-          data.message || "Your airtime request is still being verified. Please check again shortly."
+          responseData.message ||
+          "Your airtime request is still being verified. Please check again shortly."
         );
       }
     } catch (error) {
@@ -205,198 +298,232 @@ export default function TransactionResultPage() {
     }
   };
 
-  const done = () => {
-    sessionStorage.removeItem(
-      "alphaBotTransactionResult"
-    );
-
-    router.push(
-      result.returnPath || "/dashboard"
-    );
-  };
-
   return (
-    <main className="min-h-screen bg-[#050505] text-white px-5 py-8 flex items-center justify-center">
+    <main className="min-h-screen bg-slate-100 px-4 py-8 sm:py-12 text-slate-800">
+      <div className="max-w-lg mx-auto">
 
-      <div className="w-full max-w-md">
+        <div className="text-center mb-7 print:hidden">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white text-xl font-black tracking-tight shadow-lg">
+            AB
+          </div>
+          <p className="text-sm font-bold tracking-wide mt-3 text-slate-600">
+            ALPHABOT
+          </p>
+        </div>
 
-        {/* AlphaBot AB Logo */}
+        <section className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
 
-        <div className="flex justify-center mb-10">
-
-          <div className="relative">
-
-            <div className="absolute inset-0 rounded-[2rem] bg-blue-600/20 blur-2xl" />
-
-            <div className="relative w-24 h-24 rounded-[2rem] border border-zinc-700 bg-zinc-950 flex items-center justify-center shadow-2xl">
-
-              <span className="text-3xl font-black tracking-[-0.15em] mr-1">
-                AB
-              </span>
-
+          <div className={`px-6 py-8 text-center text-white ${
+            successful
+              ? "bg-emerald-600"
+              : pending || processing || unknown
+                ? "bg-amber-500"
+                : "bg-red-600"
+          }`}>
+            <div className="mx-auto w-16 h-16 rounded-full border-2 border-white/50 flex items-center justify-center text-4xl font-bold mb-4">
+              {successful ? "✓" : pending || processing || unknown ? "…" : "×"}
             </div>
 
-          </div>
+            <h1 className="text-2xl font-black">
+              {title}
+            </h1>
 
-        </div>
-
-
-        {/* Result */}
-
-        <div className="text-center">
-
-          <div
-            className={`mx-auto w-20 h-20 rounded-full border flex items-center justify-center text-4xl font-black ${
-              successful
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+            <p className="text-sm text-white/90 mt-2">
+              {successful
+                ? "Your transaction has been completed successfully."
                 : pending
-                ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-400"
-                : processing
-                ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-400"
-                : "border-red-500/40 bg-red-500/10 text-red-400"
-            }`}
-          >
-            {icon}
+                  ? "Your transaction is awaiting admin approval."
+                  : processing
+                    ? airtimeProcessing
+                      ? "Your airtime purchase is being verified. Please do not purchase again."
+                      : "Your transaction is currently being processed."
+                    : failed
+                      ? "This transaction was not completed."
+                      : "We have not received a confirmed transaction status yet."}
+            </p>
+
+            <span className="inline-block mt-4 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-black tracking-widest">
+              {statusLabel}
+            </span>
           </div>
 
-          <h1 className="text-3xl font-black mt-7">
-            {title}
-          </h1>
+          <div className="p-6 sm:p-8">
 
-          <p className="text-zinc-400 mt-3 leading-6">
-            {successful
-              ? "Thank you for choosing AlphaBot. Your transaction has been completed successfully."
-              : pending
-              ? "Your transaction has been received and is awaiting admin approval. Your wallet has not been debited."
-              : processing
-              ? airtimeProcessing
-                ? "Your airtime request is being verified. Your wallet has already been debited. Do not submit the purchase again while this request is being checked."
-                : "Thank you for choosing AlphaBot. Your transaction is currently being processed."
-              : "We are sorry, but your transaction could not be completed."}
-          </p>
+            <div className="text-center pb-7 border-b border-dashed border-slate-300">
+              <p className="text-xs uppercase tracking-widest font-bold text-slate-400">
+                Transaction Amount
+              </p>
 
-        </div>
-
-
-        {/* Transaction Message */}
-
-        {result.message && (
-          <section className="mt-8 rounded-3xl border border-zinc-800 bg-zinc-950 p-5">
-
-            <p className="text-xs uppercase tracking-widest text-zinc-500">
-              Transaction Details
-            </p>
-
-            <p className="text-sm text-zinc-300 mt-3 leading-6">
-              {result.message}
-            </p>
-
-          </section>
-        )}
-
-
-        {/* Recharge PIN */}
-
-        {result.epin?.pins?.length > 0 && (
-          <section className="mt-5 rounded-3xl border border-zinc-800 bg-zinc-950 p-5">
-
-            <div className="flex items-center justify-between">
-
-              <h2 className="font-black text-lg">
-                🔐 Recharge PIN
+              <h2 className="text-4xl font-black text-slate-900 mt-3">
+                {formatMoney(amount)}
               </h2>
 
-              <span className="text-xs text-emerald-400 font-bold">
-                READY
-              </span>
+              <p className="text-sm text-slate-500 mt-2">
+                {description}
+              </p>
+            </div>
+
+            <div className="py-6 space-y-5">
+
+              <div className="flex justify-between gap-4">
+                <span className="text-sm text-slate-500">Recipient</span>
+                <span className="text-sm font-bold text-right break-all">
+                  {phone || "Not available"}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-sm text-slate-500">Network</span>
+                <span className="text-sm font-bold text-right">
+                  {network || "Not available"}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-sm text-slate-500">Transaction ID</span>
+                <span className="text-xs font-bold text-right break-all max-w-[60%]">
+                  {reference || transaction._id || "Not available"}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-sm text-slate-500">Date & Time</span>
+                <span className="text-sm font-bold text-right">
+                  {formattedDate}
+                </span>
+              </div>
+
+              <div className="border-t border-dashed border-slate-300 pt-5 space-y-4">
+                <div className="flex justify-between gap-4">
+                  <span className="text-sm text-slate-500">Initial Balance</span>
+                  <span className="text-sm font-bold">
+                    {formatMoney(balanceBefore)}
+                  </span>
+                </div>
+
+                <div className="flex justify-between gap-4">
+                  <span className="text-sm text-slate-500">New Balance</span>
+                  <span className="text-sm font-bold text-emerald-700">
+                    {formatMoney(balanceAfter)}
+                  </span>
+                </div>
+              </div>
 
             </div>
 
-            <div className="mt-4 space-y-3">
+            {result.message && (
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 mb-6">
+                <p className="text-xs uppercase tracking-widest font-bold text-slate-400 mb-2">
+                  Transaction Details
+                </p>
+                <p className="text-sm text-slate-600 leading-6">
+                  {result.message}
+                </p>
+              </div>
+            )}
 
-              {result.epin.pins.map((item, index) => {
+            {result.epin?.pins?.length > 0 && (
+              <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 mb-6">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="font-black text-slate-800">
+                    Recharge PIN
+                  </h2>
+                  <span className="text-xs font-bold text-emerald-700">
+                    READY
+                  </span>
+                </div>
 
-                const value =
-                  item.pin || item;
+                <div className="space-y-3">
+                  {result.epin.pins.map((item, index) => (
+                    <div key={index} className="bg-white rounded-lg p-3">
+                      <p className="text-xs text-slate-400">
+                        PIN {index + 1}
+                      </p>
+                      <p className="font-black text-lg tracking-wider break-all mt-1">
+                        {item.pin || item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
-                return (
-                  <div
-                    key={index}
-                    className="rounded-2xl bg-[#050505] border border-zinc-800 p-4"
-                  >
+            {airtimeProcessing && (
+              <section className="mb-6 print:hidden">
+                <button
+                  type="button"
+                  onClick={checkAirtimeStatus}
+                  disabled={checkingStatus}
+                  className="w-full py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 font-bold disabled:opacity-50"
+                >
+                  {checkingStatus ? "Checking status..." : "Check Airtime Status"}
+                </button>
 
-                    <p className="text-xs text-zinc-500">
-                      PIN {index + 1}
-                    </p>
+                {verificationMessage && (
+                  <p className="text-center text-sm text-slate-500 mt-3">
+                    {verificationMessage}
+                  </p>
+                )}
+              </section>
+            )}
 
-                    <p className="text-xl font-black tracking-wider mt-2 break-all">
-                      {value}
-                    </p>
+            <div className="grid grid-cols-2 gap-3 print:hidden">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50"
+              >
+                Print / Save PDF
+              </button>
 
-                  </div>
-                );
-
-              })}
-
+              <button
+                type="button"
+                onClick={shareReceipt}
+                className="py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800"
+              >
+                Share Receipt
+              </button>
             </div>
 
-          </section>
-        )}
-
-
-        {/* Reference */}
-
-        {result.reference && (
-          <div className="mt-6 text-center">
-
-            <p className="text-xs text-zinc-600 uppercase tracking-widest">
-              Reference
-            </p>
-
-            <p className="text-xs text-zinc-500 mt-2 break-all">
-              {result.reference}
-            </p>
-
-          </div>
-        )}
-
-
-        {airtimeProcessing && (
-          <section className="mt-6">
             <button
               type="button"
-              onClick={checkAirtimeStatus}
-              disabled={checkingStatus}
-              className="w-full py-4 rounded-2xl border border-blue-500/40 bg-blue-600/10 text-blue-300 font-bold disabled:opacity-50"
+              onClick={done}
+              className="w-full mt-4 py-4 rounded-xl bg-emerald-600 text-white font-black text-base hover:bg-emerald-700 active:scale-[0.99] transition print:hidden"
             >
-              {checkingStatus ? "Checking status..." : "Check status"}
+              Back to Dashboard
             </button>
 
-            {verificationMessage && (
-              <p className="text-center text-sm text-zinc-400 mt-3">
-                {verificationMessage}
+            <div className="text-center mt-8 pt-5 border-t border-slate-100">
+              <p className="text-sm font-black tracking-wide text-emerald-700">
+                THANK YOU FOR PATRONIZING ALPHABOT!
               </p>
-            )}
-          </section>
-        )}
+              <p className="text-xs text-slate-400 mt-2 font-medium">
+                Powering Possibilities.
+              </p>
+            </div>
 
-        {/* Done */}
-
-        <button
-          type="button"
-          onClick={done}
-          className="w-full mt-8 py-4 rounded-2xl bg-white text-black font-black text-lg active:scale-[0.98] transition"
-        >
-          Done
-        </button>
-
-
-        <p className="text-center text-xs text-zinc-600 mt-5">
-          Thank you for choosing AlphaBot.
-        </p>
+          </div>
+        </section>
 
       </div>
 
+      <style jsx global>{`
+        @media print {
+          body {
+            background: white !important;
+          }
+          main {
+            background: white !important;
+            padding: 0 !important;
+          }
+          section {
+            box-shadow: none !important;
+          }
+          @page {
+            margin: 12mm;
+          }
+        }
+      `}</style>
     </main>
   );
 }

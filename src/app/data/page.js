@@ -600,7 +600,7 @@ sessionStorage.setItem(
     status:
       result.status ||
       result.transaction?.status ||
-      "failed",
+      (res.ok ? "processing" : "failed"),
     returnPath: "/data"
   })
 );
